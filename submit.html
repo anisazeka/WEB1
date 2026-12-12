@@ -7,6 +7,7 @@
     <meta name="description"
         content="Submit your favorite movies, share reviews and discover film suggestions from the CineMatch community.">
     <title>Submit a Film - CineMatch</title>
+    <link rel="stylesheet" href="submit.css">
 </head>
 
 <body>
@@ -27,7 +28,7 @@
             <section class="submit-form">
                 <h2>Submit Your Film Suggestion</h2>
                 <p>Recommend a movie to the community!</p>
-                <form>
+                <form id="suggestion-form">
                     <div>
                         <label for="title">Movie Title</label>
                         <input type="text" id="title" name="title" required minlength="2">
@@ -114,7 +115,6 @@
                     <button type="button" class="upvote-button">Upvote (0)</button>
                     <button type="button" class="downvote-button">Downvote (0)</button>
                 </article>
-
                 <article class="movie-card">
                     <img src="images/inception.jpg" alt="Inception movie poster" width="200">
                     <h3>Inception</h3>
@@ -129,7 +129,6 @@
             </div>
         </section>
     </main>
-
     <footer>
         <p>&copy; 2026 CineMatch. All rights reserved.</p>
     </footer>
