@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Submit a Film - CineMatch</title>
 </head>
+
 <body>
 
     <header>
@@ -18,9 +20,60 @@
             <a href="submit.html">Submit</a>
         </nav>
     </header>
-
     <main>
+        <div class="submit-layout">
+            <section class="submit-form">
+                <h2>Submit Your Film Suggestion</h2>
+                <p>Recommend a movie to the community!</p>
+                <form>
+                    <div>
+                        <label for="title">Movie Title</label>
+                        <input type="text" id="title" name="title" required minlength="2">
+                    </div>
+
+                    <div>
+                        <label for="director">Director</label>
+                        <input type="text" id="director" name="director" required minlength="2">
+                    </div>
+
+                    <div>
+                        <label for="year">Release Year</label>
+                        <input type="number" id="year" name="year" required min="1900" max="2026">
+                    </div>
+
+                    <div>
+                        <label for="genre">Genre</label>
+                        <select id="genre" name="genre" required>
+                            <option value="">Choose a genre</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="drama">Drama</option>
+                            <option value="sci-fi">Sci-Fi</option>
+                            <option value="thriller">Thriller</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="rating">Your CineMatch Rating (1-10)</label>
+                        <input type="number" id="rating" name="rating" required min="1" max="10">
+                    </div>
+
+                    <div>
+                        <label for="poster">Poster Image URL</label>
+                        <input type="url" id="poster" name="poster">
+                    </div>
+
+                    <div>
+                        <label for="review">Your Brief Review / Comment</label>
+                        <textarea id="review" name="review" rows="4" required minlength="10"></textarea>
+                    </div>
+                    <button type="submit">Submit Suggestion</button>
+                   <button type="reset">Clear</button>
+                </form>
+            </section>
+
+        </div>
     </main>
 
 </body>
+
 </html>
