@@ -74,3 +74,16 @@ nav a {
     font-family: 'Lato', sans-serif;
     font-size: 14px;
 }
+
+nav a:hover,
+nav a:focus {
+    color: #F2D1B8;
+    text-decoration: underline;
+}
+nav a.active{
+    color: #F2D1B8;
+    font-weight: 700;
+    border-bottom: 2px solid #B88A44;
+    padding-bottom: 5px;
+    text-decoration: none;
+}
