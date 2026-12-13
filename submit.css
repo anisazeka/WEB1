@@ -99,5 +99,19 @@ main {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 30px;
-    align-items: start;
+    align-items: stretch;
+}
+.submit-form,
+.live-preview {
+    background-color: #F5DFC4;
+    border: 1px solid #B88A44;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.submit-form h2,
+.live-preview h2 {
+    color: #500014;
+    margin-top: 0;
+    margin-bottom: 15px;
 }
