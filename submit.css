@@ -101,6 +101,7 @@ main {
     gap: 30px;
     align-items: stretch;
 }
+
 .submit-form,
 .live-preview {
     background-color: #F5DFC4;
@@ -114,4 +115,28 @@ main {
     color: #500014;
     margin-top: 0;
     margin-bottom: 15px;
+}
+
+#suggestion-form div {
+    margin-bottom: 15px;
+}
+
+#suggestion-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: #650F1A;
+}
+#suggestion-form input,
+#suggestion-form select,
+#suggestion-form textarea{
+    width:100%;
+    padding: 10px;
+    border: 1px solid #88531C;
+    border-radius: 6px;
+    background-color: #FAEBD5;
+    color: #241510;
+    font-family:'Lato', sans-serif;
+    font-size: 15px;
+    box-sizing: border-box;
 }
