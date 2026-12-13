@@ -7,27 +7,50 @@ body {
     font-family: 'Lato', sans-serif;
     margin: 0;
 }
-h1, h2, h3 {
+
+h1,
+h2,
+h3 {
     font-family: 'Cormorant Garamond', serif;
     font-weight: 600;
 }
+
 h1 {
     font-size: 40px;
 }
-h2{
+
+h2 {
     font-size: 30px;
 }
-h3{
+
+h3 {
     font-size: 24px;
 }
-p{
+
+p {
     font-size: 15px;
 }
-header{
+
+header {
     background-color: #390E14;
     color: #FFF1D6;
     padding: 15px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.logo img {
+    width: 100px;
+    height: auto;
+}
+
+.logo h1 {
+    margin: 0;
 }
