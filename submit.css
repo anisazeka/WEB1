@@ -80,10 +80,24 @@ nav a:focus {
     color: #F2D1B8;
     text-decoration: underline;
 }
-nav a.active{
+
+nav a.active {
     color: #F2D1B8;
     font-weight: 700;
     border-bottom: 2px solid #B88A44;
     padding-bottom: 5px;
     text-decoration: none;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 25px;
+}
+
+.submit-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
 }
