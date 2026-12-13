@@ -34,10 +34,13 @@ p {
 header {
     background-color: #390E14;
     color: #FFF1D6;
-    padding: 15px 40px;
+    padding: 10px 25px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #B88A44;
 }
 
 .logo {
@@ -47,10 +50,27 @@ header {
 }
 
 .logo img {
-    width: 100px;
+    width: 85px;
     height: auto;
 }
 
 .logo h1 {
     margin: 0;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    color: #FFF1D6;
+    text-decoration: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
 }
