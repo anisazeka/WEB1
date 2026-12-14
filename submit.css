@@ -209,3 +209,24 @@ main {
     font-style: italic;
     color: #634638;
 }
+
+.community-suggestions {
+    margin-top: 50px;
+}
+
+.community-suggestions h2 {
+    color: #500014;
+    text-align: center;
+}
+
+.community-suggestions>p {
+    color: #3B251C;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#suggestions-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 25px;
+}
