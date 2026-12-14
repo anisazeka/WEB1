@@ -283,3 +283,16 @@ main {
 .downvote-button:hover {
     background-color: #A51C30;
 }
+
+footer {
+    background-color: #26090D;
+    color: #FFF1D6;
+    text-align: center;
+    padding: 20px;
+    border-top: 2px solid #B88A44;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
