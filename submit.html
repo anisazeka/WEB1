@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Submit your favorite movies, share reviews and discover film suggestions from the CineMatch community.">
+    <title>Submit a Film - CineMatch</title>
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="submit.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="CineMatch logo" width="50">
+            <h1>CineMatch</h1>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li> <a href="match.html">Matchmaker</a></li>
+                <li><a href="watchlist.html">Watchlist</a></li>
+                <li><a href="submit.html" class="active">Submit</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="submit-layout">
+            <section class="submit-form">
+                <h2>Submit Your Film Suggestion</h2>
+                <p>Recommend a movie to the community!</p>
+                <form id="suggestion-form">
+                    <div>
+                        <label for="title">Movie Title</label>
+                        <input type="text" id="title" name="title" required minlength="2">
+                    </div>
+
+                    <div>
+                        <label for="director">Director</label>
+                        <input type="text" id="director" name="director" required minlength="2">
+                    </div>
+
+                    <div>
+                        <label for="year">Release Year</label>
+                        <input type="number" id="year" name="year" required min="1900" max="2026">
+                    </div>
+
+                    <div>
+                        <label for="genre">Genre</label>
+                        <select id="genre" name="genre" required>
+                            <option value="">Choose a genre</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="drama">Drama</option>
+                            <option value="sci-fi">Sci-Fi</option>
+                            <option value="thriller">Thriller</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="rating">Your CineMatch Rating (1-10)</label>
+                        <input type="number" id="rating" name="rating" required min="1" max="10">
+                    </div>
+
+                    <div>
+                        <label for="poster">Poster Image URL</label>
+                        <input type="url" id="poster" name="poster">
+                    </div>
+
+                    <div>
+                        <label for="review">Your Brief Review / Comment</label>
+                        <textarea id="review" name="review" rows="4" required minlength="10"></textarea>
+                    </div>
+                    <button type="submit">Submit Suggestion</button>
+                    <button type="reset">Clear</button>
+                    <p id="form-message"></p>
+                </form>
+            </section>
+            <section class="live-preview">
+                <h2>Live Preview</h2>
+
+                <div class="preview-card">
+                    <div id="preview-poster"></div>
+                    <h3 id="preview-title">Movie Title</h3>
+                    <p id="preview-director">Director</p>
+                    <p id="preview-year">Release Year</p>
+                    <p id="preview-genre">Genre</p>
+                    <p id="preview-rating">Rating</p>
+                    <p id="preview-review">Your review will appear here.</p>
+                </div>
+            </section>
+        </div>
+        <section class="community-suggestions">
+            <h2>Community Suggestions</h2>
+            <p>Discover movies recommended by our community!</p>
+
+            <div id="suggestions-list">
+                <article class="movie-card">
+                    <img src="images/interstellar.jpg" alt="Interstellar movie poster" width="200">
+                    <h3>Interstellar</h3>
+                    <p>Director: Christopher Nolan</p>
+                    <p>Release Year: 2014</p>
+                    <p>Genre: Sci-Fi</p>
+                    <p>Rating: 9/10</p>
+                    <p>An unforgettable journey through space and time.</p>
+                    <button type="button" class="upvote-button">Upvote (0)</button>
+                    <button type="button" class="downvote-button">Downvote (0)</button>
+                </article>
+                <article class="movie-card">
+                    <img src="images/titanic.jpg" alt="Titanic movie poster" width="200">
+                    <h3>Titanic</h3>
+                    <p>Director: James Cameron</p>
+                    <p>Release Year: 1997</p>
+                    <p>Genre: Drama</p>
+                    <p>Rating: 9/10</p>
+                    <p>A timeless love story aboard the legendary Titanic.</p>
+                    <button type="button" class="upvote-button">Upvote (0)</button>
+                    <button type="button" class="downvote-button">Downvote (0)</button>
+                </article>
+                <article class="movie-card">
+                    <img src="images/inception.jpg" alt="Inception movie poster" width="200">
+                    <h3>Inception</h3>
+                    <p>Director: Christopher Nolan</p>
+                    <p>Release Year: 2010</p>
+                    <p>Genre: Thriller</p>
+                    <p>Rating: 9/10</p>
+                    <p>A fascinating journey into the world of dreams.</p>
+                    <button type="button" class="upvote-button">Upvote (0)</button>
+                    <button type="button" class="downvote-button">Downvote (0)</button>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 CineMatch. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
