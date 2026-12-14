@@ -296,3 +296,29 @@ footer p {
     margin: 0;
     font-size: 14px;
 }
+
+button {
+    transition: background-color 0.3s;
+}
+
+.movie-card {
+    transition: transform 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.submit-layout {
+    animation: fadeIn 0.8s;
+}
