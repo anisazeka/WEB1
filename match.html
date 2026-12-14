@@ -45,8 +45,36 @@
                            <option value="Romance">Romance</option>
                            <option value="Animation">Animation</option>
                            <option value="Sci-Fi">Sci-Fi</option>
+                           <option value="Horror">Horror</option>
+                           <option value="Thriller">Thriller</option>
             </select>
 
             <label for="duration">How much time do you have?</label>
+            <select id="duration">
+                           <option value="">-- Select --</option>
+                           <option value="short"> A little (under 100 min)</option>
+                           <option value="medium"> Some (100-140 min)</option>
+                           <option value="long"> A lot (over 140 min)</option>
+            </select>
+
+            <label for="era">From which era?</label>
+            <select id="era">
+                           <option value="">-- Select --</option>
+                           <option value="classic">Classic (before 1990)</option>
+                           <option value="modern">Modern (1990-2010)</option>
+                           <option value="new">New (after 2010)</option>
+            </select>
+
+            <div class="buttons">
+                <button type="submit" class="btn"> Find movies</button>
+                <button type="button" id="reset" class="btn btn-secondary">Start over</button>
+            </div>
         </form>
     </section>
+
+    <section class="results">
+        <h2>Results</h2>
+        <p id="message">Complete the quiz to see the results.</p>
+        <div id="movie-list"></div>
+    </section>
+    </main>
