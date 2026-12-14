@@ -25,7 +25,8 @@
                 <li><a href="catalog.html">Catalog</a></li>
                 <li> <a href="match.html">Matchmaker</a></li>
                 <li><a href="watchlist.html">Watchlist</a></li>
-                <li><a href="submit.html" class="active">Submit</a></li>
+                <li><a href="submit.html" class="active" aria-current="page">Submit</a></li>
+
             </ul>
         </nav>
     </header>
@@ -37,19 +38,21 @@
                 <form id="suggestion-form">
                     <div>
                         <label for="title">Movie Title</label>
-                        <input type="text" id="title" name="title" required minlength="2">
+                        <input type="text" id="title" name="title" placeholder="Enter movie title" required
+                            minlength="2">
                     </div>
 
                     <div>
                         <label for="director">Director</label>
-                        <input type="text" id="director" name="director" required minlength="2">
+                        <input type="text" id="director" name="director" placeholder="Enter director's name" required
+                            minlength="2">
                     </div>
 
                     <div>
                         <label for="year">Release Year</label>
-                        <input type="number" id="year" name="year" required min="1900" max="2026">
+                        <input type="number" id="year" name="year" placeholder="e.g. 2024" required min="1900"
+                            max="2026">
                     </div>
-
                     <div>
                         <label for="genre">Genre</label>
                         <select id="genre" name="genre" required>
@@ -63,28 +66,32 @@
 
                     <div>
                         <label for="rating">Your CineMatch Rating (1-10)</label>
-                        <input type="number" id="rating" name="rating" required min="1" max="10">
+                        <input type="number" id="rating" name="rating" placeholder="Enter rating from 1 to 10" required
+                            min="1" max="10">
                     </div>
 
                     <div>
                         <label for="poster">Poster Image URL</label>
-                        <input type="url" id="poster" name="poster">
+                        <input type="url" id="poster" name="poster" placeholder="https://example.com/poster.jpg">
                     </div>
 
                     <div>
                         <label for="review">Your Brief Review / Comment</label>
-                        <textarea id="review" name="review" rows="4" required minlength="10"></textarea>
+                        <textarea id="review" name="review" rows="4" placeholder="Write your review here..." required
+                            minlength="10"></textarea>
                     </div>
                     <button type="submit">Submit Suggestion</button>
                     <button type="reset">Clear</button>
-                    <p id="form-message"></p>
+                    <p id="form-message" aria-live="polite"></p>
                 </form>
             </section>
             <section class="live-preview">
                 <h2>Live Preview</h2>
 
                 <div class="preview-card">
-                    <div id="preview-poster"></div>
+                    <div id="preview-poster">
+                        <span>Movie Poster</span>
+                    </div>
                     <h3 id="preview-title">Movie Title</h3>
                     <p id="preview-director">Director</p>
                     <p id="preview-year">Release Year</p>
