@@ -230,3 +230,56 @@ main {
     grid-template-columns: 1fr 1fr 1fr;
     gap: 25px;
 }
+
+.movie-card {
+    background-color: #F5DFC4;
+    border: 1px solid #B88A44;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.movie-card img {
+    width: 200px;
+    height: 300px;
+    border-radius: 8px;
+}
+
+.movie-card h3 {
+    color: #650F1A;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.movie-card p {
+    color: #3B251C;
+    margin: 8px 0;
+}
+
+.movie-card button {
+    padding: 10px 15px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFF1D6;
+    cursor: pointer;
+}
+
+.upvote-button {
+    background-color: #28583F;
+}
+
+.downvote-button {
+    background-color: #820F21;
+}
+
+.upvote-button:hover {
+    background-color: #1D422F;
+}
+
+.downvote-button:hover {
+    background-color: #A51C30;
+}
