@@ -56,3 +56,51 @@ nav a.active {
     background-color: #F2D1B8;
     color: #390E14;
 }
+
+.quiz {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+.quiz p{
+    color: #634638;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-top: 25px;
+    padding: 30px;
+    background-color: #F5DFC4;
+    border: 2px solid #88531C;
+    border-radius: 10px;
+}
+
+label {
+    font-weight: 700;
+    color: #3B251C;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+select {
+    padding: 10px;
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    background-color: #FAEBD5;
+    border: 1px solid #D8B894;
+    border-radius: 5px;
+}
+  select:focus {
+    outline: 2px solid #B88A44;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  
