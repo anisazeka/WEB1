@@ -162,4 +162,68 @@
                 if (periodCategory(movie.year) === choices.period) score++;
                 return score;
               }
+
+
+              const form = document.getElementById("quiz-form");
+              const list = document.getElementById("movie-list");
+              const message = document.getElementById("message");
+
+              form.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const choices = {
+                    mood: document.getElementById("mood").value,
+                    genre: document.getElementById("genre").value,
+                    duration: document.getElementById("duration").value,
+                    period: document.getElementById("era").value,  
+                };
+
+                if (!choices.mood && !choices.genre && !choices.duration && !choices.period) {
+                    message.textContent = "Please choose at least one option.";
+                    list.innerHTML ="";
+                    return;
+                }
+                let results = movies
+                   .map(function (m) {
+                   return { ...m, score: calculateScore(m, choices) };
+                   })
+                   .filter(function (m) {
+                    return m.score >=2;
+                   })
+                   .sort(function (a,b) {
+                    return b.score - a.score;
+                   });
+
+                   if (results.length === 0){
+                    results = movies
+                      .map(function (m) {
+                        return { ...m, score: calculateScore(m, choices)};
+                      })
+                      .filter(function (m) {
+                        return m.score === 1;
+                      });
+                   }
+
+                   if (results.length === 0) {
+                    message.textContent = "No movies found. Try other choices.";
+                    list.innerHTML = "";
+                    return;
+                   }
+
+                   message.textContent = "We found " + results.length + " movies for you:";
+
+                   list.innerHTML = results.map(function (m) {
+                    const percent = (m.score / 4) * 100;
+                    return`
+                       <article class="card">
+                        <img src="${m.image}" alt="Poster of ${m.title}">
+                        <h3>${m.title}</h3>
+                        <p>${m.genre} · ${m.year} · ${m.minutes} min</p>
+                        <p class="score">Match: ${percent}%</p>
+                        <button class="btn add" data-title="${m.title}">+ Add to list</button>
+                        </article>
+                        ;
+                   }).join("");
+                
+              });
     </script>       
