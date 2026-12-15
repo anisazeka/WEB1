@@ -68,7 +68,7 @@
 
             <div class="buttons">
                 <button type="submit" class="btn"> Find movies</button>
-                <button type="button" id="reset" class="btn btn-secondary">Start over</button>
+               <button type="button" id="reset-btn" class="btn btn-secondary">Start over</button>
             </div>
         </form>
     </section>
@@ -214,7 +214,7 @@
 
                    list.innerHTML = results.map(function (m) {
                     const percent = (m.score / 4) * 100;
-                    return`
+                    return `
                        <article class="card">
                         <img src="${m.image}" alt="Poster of ${m.title}">
                         <h3>${m.title}</h3>
@@ -222,8 +222,31 @@
                         <p class="score">Match: ${percent}%</p>
                         <button class="btn add" data-title="${m.title}">+ Add to list</button>
                         </article>
-                        ;
+                         `;     
                    }).join("");
                 
               });
-    </script>       
+
+
+             document.getElementById("reset-btn").addEventListener("click", function () {
+              form.reset();
+              list.innerHTML = "";
+              message.textContent = "Complete the quiz to see the results.";
+              });
+
+              list.addEventListener("click", function (e) {
+                 if (!e.target.classList.contains("add")) return;
+                 
+                 const title = e.target.dataset.title;
+                 const watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+                 
+            if (!watchlist.includes(title)) {
+                watchlist.push(title);
+                localStorage.setItem("watchlist", JSON.stringify(watchlist));
+                }
+                e.target.textContent = "✓ Added";
+                e.target.disabled = true;
+                });
+    </script>  
+</body>
+</html>     
