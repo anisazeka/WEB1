@@ -103,4 +103,34 @@ select {
     margin-top: 25px;
   }
 
-  
+  .btn {
+    background-color: #820F21;
+    color: #FFF1D6;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+  }
+
+  .btn:hover,
+  .btn:focus {
+       background-color: #A51C30;
+       transform: scale(1.05);
+  }
+ 
+  .btn-secondary {
+     background-color: #634638;
+  }
+  .btn-secondary:hover,
+.btn-secondary:focus {
+  background-color: #755342;
+}
+
+  .btn:disabled {
+     background-color: #28583F;
+     cursor: default;
+     transform: none;
+  }
