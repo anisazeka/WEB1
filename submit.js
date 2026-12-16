@@ -169,30 +169,52 @@ form.addEventListener("reset", function () {
         formMessage.textContent = "";
     }, 0);
 });
-function enableVoting(card, movie) {
+function enableVoting(card, movie, voteKey) {
     const upvoteButton = card.querySelector(".upvote-button");
     const downvoteButton = card.querySelector(".downvote-button");
 
+    function updateVotes() {
+        upvoteButton.textContent = "Upvote (" + movie.upvotes + ")";
+        downvoteButton.textContent = "Downvote (" + movie.downvotes + ")";
+    }
+
+    function saveVotes() {
+        if (voteKey) {
+            localStorage.setItem(voteKey, JSON.stringify(movie));
+        } else {
+            localStorage.setItem("cinematchMovies", JSON.stringify(savedMovies));
+        }
+    }
+
+    updateVotes();
+
     upvoteButton.addEventListener("click", function () {
         movie.upvotes++;
-        upvoteButton.textContent = "Upvote (" + movie.upvotes + ")";
+        updateVotes();
+        saveVotes();
     });
 
     downvoteButton.addEventListener("click", function () {
         movie.downvotes++;
-        downvoteButton.textContent = "Downvote (" + movie.downvotes + ")";
+        updateVotes();
+        saveVotes();
     });
 }
+
 const existingMovies = suggestionsList.querySelectorAll(".movie-card");
 
 existingMovies.forEach(function (card) {
-    const movie = {
+    const movieName = card.querySelector("h3").textContent.trim();
+    const voteKey = "votes_" + movieName;
+
+    const movie = JSON.parse(localStorage.getItem(voteKey)) || {
         upvotes: 0,
         downvotes: 0
     };
 
-    enableVoting(card, movie);
+    enableVoting(card, movie, voteKey);
 });
+
 savedMovies.forEach(function (movie) {
     displayMovie(movie);
 });
