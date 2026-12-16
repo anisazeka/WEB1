@@ -14,3 +14,13 @@ const previewGenre = document.getElementById("preview-genre");
 const previewRating = document.getElementById("preview-rating");
 const previewPoster = document.getElementById("preview-poster");
 const previewReview = document.getElementById("preview-review");
+function updatePreview() {
+    previewTitle.textContent = title.value || "Movie Title";
+    previewDirector.textContent = director.value || "Director";
+    previewYear.textContent = year.value || "Release Year";
+    previewGenre.textContent = genre.value || "Genre";
+    previewRating.textContent = rating.value ? rating.value + "/10" : "Rating";
+    previewReview.textContent = review.value || "Your review will appear here.";
+}
+
+form.addEventListener("input", updatePreview);
