@@ -156,6 +156,7 @@ function displayMovie(movie) {
     card.appendChild(downvoteButton);
 
     suggestionsList.appendChild(card);
+    enableVoting(card, movie);
 }
 form.addEventListener("reset", function () {
     setTimeout(function () {
@@ -163,4 +164,28 @@ form.addEventListener("reset", function () {
         updatePoster();
         formMessage.textContent = "";
     }, 0);
+});
+function enableVoting(card, movie) {
+    const upvoteButton = card.querySelector(".upvote-button");
+    const downvoteButton = card.querySelector(".downvote-button");
+
+    upvoteButton.addEventListener("click", function () {
+        movie.upvotes++;
+        upvoteButton.textContent = "Upvote (" + movie.upvotes + ")";
+    });
+
+    downvoteButton.addEventListener("click", function () {
+        movie.downvotes++;
+        downvoteButton.textContent = "Downvote (" + movie.downvotes + ")";
+    });
+}
+const existingMovies = suggestionsList.querySelectorAll(".movie-card");
+
+existingMovies.forEach(function (card) {
+    const movie = {
+        upvotes: 0,
+        downvotes: 0
+    };
+
+    enableVoting(card, movie);
 });
