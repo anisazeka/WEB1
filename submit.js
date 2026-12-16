@@ -1,4 +1,7 @@
 const form = document.getElementById("suggestion-form");
+const formMessage = document.getElementById("form-message");
+
+form.noValidate = true;
 
 const title = document.getElementById("title");
 const director = document.getElementById("director");
@@ -45,3 +48,51 @@ function updatePoster() {
 }
 
 poster.addEventListener("input", updatePoster);
+function validateForm() {
+    if (title.value.trim().length < 2) {
+        return "Movie title must contain at least 2 characters.";
+    }
+
+    if (director.value.trim().length < 2) {
+        return "Director's name must contain at least 2 characters.";
+    }
+
+    if (year.value === "" || !Number.isInteger(Number(year.value)) ||
+        year.value < 1900 || year.value > 2026) {
+        return "Release year must be a whole number between 1900 and 2026.";
+    }
+
+    if (genre.value === "") {
+        return "Please select a genre.";
+    }
+
+    if (rating.value === "" || !Number.isInteger(Number(rating.value)) ||
+        rating.value < 1 || rating.value > 10) {
+        return "Rating must be a whole number between 1 and 10.";
+    }
+
+    if (poster.value.trim() !== "" && !poster.validity.valid) {
+        return "Please enter a valid poster URL.";
+    }
+
+    if (review.value.trim().length < 10) {
+        return "Review must contain at least 10 characters.";
+    }
+
+    return "";
+}
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const error = validateForm();
+
+    if (error !== "") {
+        formMessage.textContent = error;
+        formMessage.style.color = "#820F21";
+        return;
+    }
+
+    formMessage.textContent = "All fields are valid!";
+    formMessage.style.color = "#28583F";
+});
