@@ -96,3 +96,10 @@ form.addEventListener("submit", function (event) {
     formMessage.textContent = "All fields are valid!";
     formMessage.style.color = "#28583F";
 });
+form.addEventListener("reset", function () {
+    setTimeout(function () {
+        updatePreview();
+        updatePoster();
+        formMessage.textContent = "";
+    }, 0);
+});
