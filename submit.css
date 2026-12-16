@@ -5,11 +5,12 @@
 }
 
 body {
-    background-color: #F8E5D0;
+    background-color: #EBD9C2;
     color: #241510;
     font-family: 'Lato', sans-serif;
+    font-size: 15px;
     margin: 0;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 h1,
@@ -36,15 +37,18 @@ p {
 }
 
 header {
-    background: linear-gradient(to right, #35090E, #500014);
-    color: #FFF1D6;
-    padding: 10px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #390E14;
+    color: #E4BC77;
+    padding: 0 60px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    gap: 24px;
     flex-wrap: wrap;
-    border-bottom: 2px solid #BC8945;
+    border-bottom: 2px solid #88531C;
 }
 
 .logo {
@@ -60,60 +64,69 @@ header {
 
 .logo h1 {
     margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+    color: #E4BC77;
 }
 
 nav ul {
     display: flex;
-    list-style: none;
-    gap: 20px;
-    margin: 0;
-    padding: 0;
     flex-wrap: wrap;
     justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 nav a {
     display: block;
-    color: #FFF1D6;
+    padding: 22px 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #F6E1B5;
     text-decoration: none;
-    font-size: 14px;
-    padding: 10px 12px;
-    border-bottom: 2px solid transparent;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 nav a:hover,
 nav a:focus,
 nav a.active {
-    background-color: #701426;
-    border-bottom-color: #BC8945;
+    color: #FFF1D6;
+    background-color: #650F1A;
 }
 
 main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 25px;
+    width: 100%;
 }
 
 .submit-layout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 30px;
+    padding: 60px max(25px, calc((100% - 1150px) / 2));
     align-items: stretch;
     animation: fadeIn 0.8s;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(228, 188, 119, 0.35), transparent 55%),
+        radial-gradient(ellipse at 50% 100%, rgba(165, 28, 48, 0.6), transparent 60%),
+        linear-gradient(180deg, #500014, #390E14);
 }
 
 .submit-form,
 .live-preview {
-    background-color: #FCE3C5;
-    border: 1px solid #BC8945;
+    background-color: #F5DFC4;
+    border: 1px solid #D8B894;
     border-radius: 12px;
-    padding: 25px;
-    box-shadow: 0 4px 12px rgba(53, 9, 14, 0.1);
+    padding: 30px;
+    box-shadow: 0 16px 34px rgba(57, 14, 20, 0.35);
+    overflow-wrap: anywhere;
 }
 
 .submit-form h2,
 .live-preview h2 {
     color: #500014;
+    font-style: italic;
     margin-top: 0;
     margin-bottom: 15px;
 }
@@ -124,9 +137,9 @@ main {
 
 #suggestion-form label {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     font-weight: 700;
-    color: #650F1A;
+    color: #3B251C;
 }
 
 #suggestion-form input,
@@ -134,54 +147,62 @@ main {
 #suggestion-form textarea {
     width: 100%;
     padding: 10px;
-    border: 1px solid #88531C;
-    border-radius: 6px;
-    background-color: #FFF5E8;
+    border: 1px solid #D8B894;
+    border-radius: 8px;
+    background-color: #FAEBD5;
     color: #241510;
     font-family: 'Lato', sans-serif;
-    font-size: 15px;
+    font-size: 16px;
 }
 
 #suggestion-form input:focus,
 #suggestion-form select:focus,
 #suggestion-form textarea:focus {
-    outline: 2px solid #820F21;
+    outline: 2px solid #CF9B47;
     outline-offset: 2px;
-    background-color: #FFF1D6;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #CF9B47;
+    outline-offset: 3px;
 }
 
 #suggestion-form button {
-    padding: 12px 20px;
-    border: none;
-    border-radius: 6px;
+    padding: 12px 28px;
+    border: 1px solid #E4BC77;
+    border-radius: 24px;
     font-family: 'Lato', sans-serif;
     font-size: 14px;
     font-weight: 700;
+    color: #FFF1D6;
     cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
 }
 
 #suggestion-form button[type="submit"] {
     background-color: #820F21;
-    color: #FFF1D6;
     margin-right: 10px;
+    box-shadow: 0 0 18px rgba(165, 28, 48, 0.35);
 }
 
 #suggestion-form button[type="reset"] {
-    background-color: #F2D1B8;
-    color: #500014;
-    border: 1px solid #88531C;
+    background-color: #634638;
+    border-color: #88531C;
 }
 
 #suggestion-form button[type="submit"]:hover {
     background-color: #A51C30;
+    transform: translateY(-2px);
 }
 
 #suggestion-form button[type="reset"]:hover {
-    background-color: #E4BC77;
+    background-color: #755342;
+    transform: translateY(-2px);
 }
 
 .preview-card {
-    background-color: #FFF0DC;
+    background-color: #FAEBD5;
     border: 1px solid #D8B894;
     border-radius: 10px;
     padding: 20px;
@@ -225,18 +246,33 @@ main {
 }
 
 .community-suggestions {
-    margin-top: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 24px 70px;
 }
 
 .community-suggestions h2 {
+    font-size: 40px;
+    font-style: italic;
     color: #500014;
     text-align: center;
+    margin: 0;
+}
+
+.community-suggestions h2::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 2px;
+    margin: 6px auto 0;
+    background: linear-gradient(90deg, transparent, #B88A44, transparent);
 }
 
 .community-suggestions>p {
-    color: #3B251C;
+    margin: 14px 0 30px;
     text-align: center;
-    margin-bottom: 30px;
+    font-style: italic;
+    color: #634638;
 }
 
 #suggestions-list {
@@ -246,13 +282,15 @@ main {
 }
 
 .movie-card {
-    background-color: #FFF0DC;
-    border: 1px solid #BC8945;
-    border-radius: 10px;
+    background-color: #F5DFC4;
+    border: 1px solid #D8B894;
+    border-top: 4px solid #820F21;
+    border-radius: 12px;
     padding: 15px;
     text-align: center;
-    box-shadow: 0 4px 12px rgba(53, 9, 14, 0.1);
-    transition: transform 0.3s;
+    overflow-wrap: anywhere;
+    box-shadow: 0 4px 14px rgba(57, 14, 20, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 
@@ -260,6 +298,7 @@ main {
     width: 100%;
     aspect-ratio: 2 / 3;
     object-fit: cover;
+    border: 2px solid #B88A44;
     border-radius: 8px;
 }
 
@@ -312,11 +351,11 @@ main {
 }
 
 footer {
-    background: linear-gradient(to right, #35090E, #500014);
-    color: #FFF1D6;
+    background-color: #390E14;
+    color: #F2D1B8;
     text-align: center;
-    padding: 20px;
-    border-top: 2px solid #BC8945;
+    padding: 30px 24px;
+    border-top: 2px solid #88531C;
 }
 
 footer p {
@@ -324,14 +363,10 @@ footer p {
     font-size: 14px;
 }
 
-button {
-    transition: background-color 0.3s;
-}
-
-
-
 .movie-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+    border-color: #B88A44;
+    box-shadow: 0 12px 26px rgba(57, 14, 20, 0.18);
 }
 
 @keyframes fadeIn {
@@ -348,34 +383,43 @@ button {
 
 
 @media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 16px 14px;
+    }
+
+    nav a {
+        padding: 8px 12px;
+    }
+
     .submit-layout {
         grid-template-columns: 1fr;
+        padding: 40px 16px;
+    }
+
+    .submit-form,
+    .live-preview {
+        padding: 22px;
+    }
+
+    .community-suggestions {
+        padding: 30px 16px 50px;
+    }
+
+    .community-suggestions h2 {
+        font-size: 32px;
     }
 
     #suggestions-list {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    header {
-        flex-direction: column;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 600px) {
-    main {
-        padding: 20px 15px;
-    }
-
-    header {
-        padding: 15px;
-    }
-
     .logo img {
-        width: 65px;
-    }
-
-    h1 {
-        font-size: 32px;
+        width: 60px;
     }
 
     h2 {
@@ -387,13 +431,21 @@ button {
     }
 
     nav a {
-        font-size: 13px;
+        font-size: 14px;
         padding: 8px 5px;
+    }
+
+    .submit-layout {
+        padding: 25px 15px;
     }
 
     .submit-form,
     .live-preview {
         padding: 15px;
+    }
+
+    #suggestion-form button {
+        padding: 10px 16px;
     }
 
     #suggestions-list {
@@ -402,6 +454,5 @@ button {
 
     .movie-card {
         min-width: 0;
-        overflow-wrap: anywhere;
     }
 }
