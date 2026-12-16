@@ -103,9 +103,10 @@ main {
 
 .submit-layout {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 560px));
+    justify-content: center;
     gap: 30px;
-    padding: 60px max(25px, calc((100% - 1150px) / 2));
+    padding: 60px 25px;
     align-items: stretch;
     animation: fadeIn 0.8s;
     background:
@@ -223,7 +224,7 @@ button:focus-visible {
 #preview-poster {
     width: 230px;
     max-width: 100%;
-    aspect-ratio: 2 / 3;
+    height: 345px;
     margin: 0 auto;
     background-color: #EBD9C2;
     border: 1px solid #D8B894;
@@ -303,7 +304,7 @@ button:focus-visible {
 
 .movie-card img {
     width: 100%;
-    aspect-ratio: 2 / 3;
+    height: 360px;
     object-fit: cover;
     border: 2px solid #B88A44;
     border-radius: 8px;
@@ -402,9 +403,9 @@ footer p {
     }
 
     .submit-layout {
-        grid-template-columns: 1fr;
-        padding: 40px 16px;
-    }
+    grid-template-columns: minmax(0, 1fr);
+    padding: 40px 16px;
+}
 
     .submit-form,
     .live-preview {
