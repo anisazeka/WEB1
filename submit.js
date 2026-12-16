@@ -1,4 +1,5 @@
 const form = document.getElementById("suggestion-form");
+const suggestionsList = document.getElementById("suggestions-list");
 const formMessage = document.getElementById("form-message");
 
 form.noValidate = true;
@@ -34,11 +35,7 @@ function updatePoster() {
         image.src = poster.value.trim();
         image.alt = "Movie Poster";
 
-        image.onerror = function () {
-            if (previewPoster.contains(image)) {
-                previewPoster.textContent = "Invalid poster URL";
-            }
-        };
+
 
         previewPoster.textContent = "";
         previewPoster.appendChild(image);
@@ -93,9 +90,73 @@ form.addEventListener("submit", function (event) {
         return;
     }
 
-    formMessage.textContent = "All fields are valid!";
+    const movie = {
+        title: title.value.trim(),
+        director: director.value.trim(),
+        year: Number(year.value),
+        genre: genre.value,
+        rating: Number(rating.value),
+        poster: poster.value.trim(),
+        review: review.value.trim(),
+        upvotes: 0,
+        downvotes: 0
+    };
+
+    displayMovie(movie);
+
+    formMessage.textContent = "Movie suggestion added successfully!";
     formMessage.style.color = "#28583F";
 });
+function displayMovie(movie) {
+    const card = document.createElement("article");
+    card.className = "movie-card";
+
+    const image = document.createElement("img");
+    image.src = movie.poster || "images/cinema.png";
+    image.alt = movie.title + " movie poster";
+
+
+
+    const movieTitle = document.createElement("h3");
+    movieTitle.textContent = movie.title;
+
+    const movieDirector = document.createElement("p");
+    movieDirector.textContent = "Director: " + movie.director;
+
+    const movieYear = document.createElement("p");
+    movieYear.textContent = "Release Year: " + movie.year;
+
+    const movieGenre = document.createElement("p");
+    movieGenre.textContent = "Genre: " + movie.genre;
+
+    const movieRating = document.createElement("p");
+    movieRating.textContent = "Rating: " + movie.rating + "/10";
+
+    const movieReview = document.createElement("p");
+    movieReview.textContent = movie.review;
+
+    const upvoteButton = document.createElement("button");
+    upvoteButton.type = "button";
+    upvoteButton.className = "upvote-button";
+    upvoteButton.textContent = "Upvote (" + movie.upvotes + ")";
+
+    const downvoteButton = document.createElement("button");
+    downvoteButton.type = "button";
+    downvoteButton.className = "downvote-button";
+    downvoteButton.textContent = "Downvote (" + movie.downvotes + ")";
+
+    card.appendChild(image);
+    card.appendChild(movieTitle);
+    card.appendChild(movieDirector);
+    card.appendChild(movieYear);
+    card.appendChild(movieGenre);
+    card.appendChild(movieRating);
+    card.appendChild(movieReview);
+    card.appendChild(upvoteButton);
+    card.appendChild(downvoteButton);
+
+    suggestionsList.appendChild(card);
+}
 form.addEventListener("reset", function () {
     setTimeout(function () {
         updatePreview();
