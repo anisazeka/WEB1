@@ -403,17 +403,18 @@ main {
 }
 
 .movie-poster {
-    display: flex;
-    align-items: flex-end;
-    min-height: 300px;
-    padding: 16px;
-    background:
-        radial-gradient(circle at 50% 30%, rgba(228, 188, 119, 0.4), transparent 60%),
-        linear-gradient(160deg, #820f21, #1a0608);
+    display: block;
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
     border: 2px solid #b88a44;
     border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
-.movie-poster span {
+
+.movie-genre {
+    display: inline-block;
+    margin-bottom: 10px;
     padding: 4px 12px;
     font-size: 12px;
     font-weight: 700;
@@ -435,11 +436,7 @@ main {
     color: #c48586;
 }
 
-.rating {
-    margin: 8px 0 14px;
-    font-weight: 700;
-    color: #cf9b47;
-}
+
 footer {
     padding: 36px 24px;
     font-size: 14px;
@@ -521,6 +518,6 @@ footer p {
     }
 
     .movie-poster {
-        min-height: 180px;
+        height: 420px;
     }
 }

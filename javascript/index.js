@@ -71,3 +71,30 @@ dateText.textContent = today.toLocaleDateString("en-US", {
 //current year in the footer
 const yearText = document.querySelector("#year");
 yearText.textContent = today.getFullYear();
+
+const startOfYear = new Date(today.getFullYear(), 0, 0);
+const dayOfYear = Math.floor((today - startOfYear) / (1000 * 60 * 60 * 24));
+const movie = movies[dayOfYear % movies.length];
+
+const movieCard = document.querySelector("#movie-of-day");
+setTimeout(() => {
+    const yearsAgo = today.getFullYear() - movie.year;
+    let movieYear = movie.year + " (" + yearsAgo + " years ago)";
+
+    if (yearsAgo === 0) {
+        movieYear = movie.year + " (new this year)";
+    }
+
+     movieCard.innerHTML = `
+        <img class="movie-poster" src="${movie.poster}" alt="${movie.title} poster">
+        <div class="movie-info">
+            <span class="movie-genre">${movie.genre}</span>
+            <h3>${movie.title}</h3>
+            <p class="movie-details">${movieYear}</p>
+            <p>Today's pick from our ${movie.genre.toLowerCase()} collection.</p>
+            <a class="button-link" href="catalog.html">See in catalog</a>
+        </div>
+    `;
+
+    movieCard.classList.add("show");
+}, 1000);
