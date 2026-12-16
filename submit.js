@@ -1,7 +1,7 @@
 const form = document.getElementById("suggestion-form");
 const suggestionsList = document.getElementById("suggestions-list");
 const formMessage = document.getElementById("form-message");
-
+const savedMovies = JSON.parse(localStorage.getItem("cinematchMovies")) || [];
 form.noValidate = true;
 
 const title = document.getElementById("title");
@@ -102,11 +102,15 @@ form.addEventListener("submit", function (event) {
         downvotes: 0
     };
 
+    savedMovies.push(movie);
+    localStorage.setItem("cinematchMovies", JSON.stringify(savedMovies));
+
     displayMovie(movie);
 
     formMessage.textContent = "Movie suggestion added successfully!";
     formMessage.style.color = "#28583F";
 });
+
 function displayMovie(movie) {
     const card = document.createElement("article");
     card.className = "movie-card";
@@ -188,4 +192,7 @@ existingMovies.forEach(function (card) {
     };
 
     enableVoting(card, movie);
+});
+savedMovies.forEach(function (movie) {
+    displayMovie(movie);
 });
