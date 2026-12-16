@@ -24,3 +24,24 @@ function updatePreview() {
 }
 
 form.addEventListener("input", updatePreview);
+function updatePoster() {
+    if (poster.value.trim() !== "") {
+        const image = document.createElement("img");
+
+        image.src = poster.value.trim();
+        image.alt = "Movie Poster";
+
+        image.onerror = function () {
+            if (previewPoster.contains(image)) {
+                previewPoster.textContent = "Invalid poster URL";
+            }
+        };
+
+        previewPoster.textContent = "";
+        previewPoster.appendChild(image);
+    } else {
+        previewPoster.textContent = "Movie Poster";
+    }
+}
+
+poster.addEventListener("input", updatePoster);

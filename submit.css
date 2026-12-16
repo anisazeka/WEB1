@@ -234,6 +234,12 @@ button:focus-visible {
     color: #634638;
     font-style: italic;
 }
+#preview-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
 
 #preview-rating {
     color: #805408;
