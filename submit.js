@@ -1,0 +1,1 @@
+console.log("CineMatch JavaScript is connected!");
