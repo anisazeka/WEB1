@@ -54,8 +54,8 @@ function validateForm() {
         return "Director's name must contain at least 2 characters.";
     }
 
-    if (year.value === "" || !Number.isInteger(Number(year.value)) ||
-        year.value < 1900 || year.value > 2026) {
+    if (year.value === "" || year.value < 1900 ||
+        year.value > 2026 || year.value % 1 !== 0) {
         return "Release year must be a whole number between 1900 and 2026.";
     }
 
@@ -63,8 +63,8 @@ function validateForm() {
         return "Please select a genre.";
     }
 
-    if (rating.value === "" || !Number.isInteger(Number(rating.value)) ||
-        rating.value < 1 || rating.value > 10) {
+    if (rating.value === "" || rating.value < 1 ||
+        rating.value > 10 || rating.value % 1 !== 0) {
         return "Rating must be a whole number between 1 and 10.";
     }
 
