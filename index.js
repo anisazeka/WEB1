@@ -56,3 +56,18 @@ const movies = [
     { title: "Always and Forever", year: 2020, genre: "Thriller", poster: "https://m.media-amazon.com/images/M/MV5BYThmZDVkYTItZTUyNy00YWJlLWI0MGItZjY5MmVlNGM1MmM1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
     { title: "The Platform", year: 2019, genre: "Thriller", poster: "https://m.media-amazon.com/images/M/MV5BYjUyZjNmYmMtNjA1My00ZWMyLTliZGQtODgzZjIxM2Y4NGI1XkEyXkFqcGc@._V1_.jpg" }
 ];
+
+//today's date
+const today= new Date();
+
+const dateText = document.querySelector("#today-date");
+dateText.textContent = today.toLocaleDateString("en-US", { 
+     weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+});
+
+//current year in the footer
+const yearText = document.querySelector("#year");
+yearText.textContent = today.getFullYear();
