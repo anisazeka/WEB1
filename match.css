@@ -91,22 +91,20 @@ main {
     padding: 60px 20px 80px;
     text-align: center;
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(228, 188, 119, 0.35), transparent 55%),
-        radial-gradient(ellipse at 50% 100%, rgba(165, 28, 48, 0.6), transparent 60%),
-        linear-gradient(180deg, #500014, #390e14);
+        linear-gradient(180deg, rgba(57, 14, 20, 0.85), rgba(57, 14, 20, 0.55)),
+        url("images/quiz-bg.jpg") center bottom / cover no-repeat;
 }
-
 .quiz h1 {
     font-size: 56px;
     font-style: italic;
     line-height: 1.1;
-    color: #fff1d6;
+     color: #e4bc77;
     text-shadow: 0 0 30px rgba(228, 188, 119, 0.4);
 }
 
 .quiz p {
-    margin-top: 8px;
-    color: #f2d1b8;
+      margin-top: 8px;
+    color: #e4bc77;
 }
 
 form {
