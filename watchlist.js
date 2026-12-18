@@ -43,6 +43,10 @@ function filterMovies() {
                 ? "flex"
                 : "none";
     });
+
+    $(".no-results").toggle(
+        $(".movie-card:visible").length === 0
+    );
 }
 
 filterButtons.forEach(button => {
