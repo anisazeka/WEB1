@@ -403,9 +403,9 @@ footer p {
     }
 
     .submit-layout {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 40px 16px;
-}
+        grid-template-columns: minmax(0, 1fr);
+        padding: 40px 16px;
+    }
 
     .submit-form,
     .live-preview {

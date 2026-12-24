@@ -54,10 +54,12 @@ function validateForm() {
         return "Director's name must contain at least 2 characters.";
     }
 
-    if (year.value === "" || year.value < 1900 ||
-        year.value > 2026 || year.value % 1 !== 0) {
-        return "Release year must be a whole number between 1900 and 2026.";
-    }
+    const currentYear = new Date().getFullYear();
+
+if (year.value === "" || year.value < 1900 ||
+    year.value > currentYear || year.value % 1 !== 0) {
+    return "Release year must be a whole number between 1900 and " + currentYear + ".";
+}
 
     if (genre.value === "") {
         return "Please select a genre.";
@@ -105,20 +107,25 @@ form.addEventListener("submit", function (event) {
     savedMovies.push(movie);
     localStorage.setItem("cinematchMovies", JSON.stringify(savedMovies));
 
-    displayMovie(movie);
+  displayMovie(movie);
+form.reset();
 
-    formMessage.textContent = "Movie suggestion added successfully!";
-    formMessage.style.color = "#28583F";
+formMessage.textContent = "Movie suggestion added successfully!";
+formMessage.style.color = "#28583F";
 });
 
 function displayMovie(movie) {
     const card = document.createElement("article");
     card.className = "movie-card";
 
-    const image = document.createElement("img");
-    image.src = movie.poster || "images/cinema.png";
-    image.alt = movie.title + " movie poster";
+   const image = document.createElement("img");
+image.src = movie.poster || "images/cinema.png";
+image.alt = movie.title + " movie poster";
 
+image.onerror = function () {
+    image.onerror = null;
+    image.src = "images/cinema.png";
+};
 
 
     const movieTitle = document.createElement("h3");
@@ -163,10 +170,11 @@ function displayMovie(movie) {
     enableVoting(card, movie);
 }
 form.addEventListener("reset", function () {
+    formMessage.textContent = "";
+
     setTimeout(function () {
         updatePreview();
         updatePoster();
-        formMessage.textContent = "";
     }, 0);
 });
 function enableVoting(card, movie, voteKey) {
