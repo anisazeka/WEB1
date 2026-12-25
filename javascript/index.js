@@ -73,7 +73,7 @@ const yearText = document.querySelector("#year");
 yearText.textContent = today.getFullYear();
 
 const startOfYear = new Date(today.getFullYear(), 0, 0);
-const dayOfYear = Math.floor((today - startOfYear) / (1000 * 60 * 60 * 24));
+const dayOfYear = Math.round((today - startOfYear) / (1000 * 60 * 60 * 24));
 const movie = movies[dayOfYear % movies.length];
 
 const movieCard = document.querySelector("#movie-of-day");
@@ -81,12 +81,14 @@ setTimeout(() => {
     const yearsAgo = today.getFullYear() - movie.year;
     let movieYear = movie.year + " (" + yearsAgo + " years ago)";
 
-    if (yearsAgo === 0) {
-        movieYear = movie.year + " (new this year)";
-    }
+if (yearsAgo === 0) {
+    movieYear = movie.year + " (new this year)";
+} else if (yearsAgo === 1) {
+    movieYear = movie.year + " (1 year ago)";
+}
 
      movieCard.innerHTML = `
-        <img class="movie-poster" src="${movie.poster}" alt="${movie.title} poster">
+        <img class="movie-poster" src="${movie.poster}" alt="${movie.title} poster" onerror="this.src='images/logo.png'">
         <div class="movie-info">
             <span class="movie-genre">${movie.genre}</span>
             <h3>${movie.title}</h3>
