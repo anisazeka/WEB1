@@ -12,23 +12,27 @@
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="styles/index.css">
+    <link rel="icon" href="images/logo.png">
 </head>
 
 <body>
     <header>
-        <a href="index.html" class="logo">
-            <img src="logo.png" alt="CineMatch logo">
-            <span>CineMatch</span>
-        </a>
+        <div class="logo">
+            <img src="images/logo.png" alt="CineMatch logo" width="70">
+            <h1>CineMatch</h1>
+        </div>
 
-        <nav aria-label="Main navigation">
-            <a href="index.html" aria-current="page">Home</a>
-            <a href="match.html">Match</a>
-            <a href="catalog.html">Catalog</a>
-            <a href="watchlist.html">Watchlist</a>
-            <a href="submit.html">Suggest a Movie</a>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="match.html">Quiz</a></li>
+                <li><a href="watchlist.html">Watchlist</a></li>
+                <li><a href="submit.html">Submit</a></li>
+            </ul>
         </nav>
     </header>
+
 
     <main>
         <section class="hero">
@@ -70,7 +74,7 @@
                 <article class="step-card">
                     <span class="step-number">1</span>
                     <h3>Answer</h3>
-                    <p>Choose your mood, genre, movie length and era. </p>
+                    <p>Choose your mood, genre, movie length and era.</p>
                 </article>
                 <article class="step-card">
                     <span class="step-number">2</span>
@@ -106,10 +110,10 @@
                 </a>
                 <a class="explore-card" href="watchlist.html">
                     <h3>Watchlist</h3>
-                    <p>Your saved movies and notes</p>
+                    <p>Your saved movies and notes.</p>
                 </a>
                 <a class="explore-card" href="submit.html">
-                    <h3>Suggest</h3>
+                    <h3>Submit</h3>
                     <p>Share a movie you love.</p>
                 </a>
             </div>
@@ -117,10 +121,10 @@
     </main>
 
     <footer>
-        <p class="footer-logo">CineMatch</p>
         <p>&copy; <span id="year"></span> CineMatch. All rights reserved.</p>
-
     </footer>
+
+
     <script src="javascript/index.js"></script>
 </body>
 
