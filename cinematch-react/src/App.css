@@ -58,7 +58,7 @@ nav a {
 
 nav a:hover,
 nav a:focus,
-nav a:active {
+nav a.active {
   color: #FFF1D6;
   background-color: #650F1A;
 }
@@ -279,9 +279,9 @@ footer p {
   }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
   .logo img {
-    width: 60 px;
+    width: 60px;
   }
 
   nav ul {
