@@ -100,6 +100,7 @@ form.addEventListener("submit", function (event) {
         rating: Number(rating.value),
         poster: poster.value.trim(),
         review: review.value.trim(),
+        date: new Date().toLocaleDateString("en-GB"),
         upvotes: 0,
         downvotes: 0
     };
@@ -108,6 +109,7 @@ form.addEventListener("submit", function (event) {
     localStorage.setItem("cinematchMovies", JSON.stringify(savedMovies));
 
   displayMovie(movie);
+  updateAverage();
 form.reset();
 
 formMessage.textContent = "Movie suggestion added successfully!";
@@ -163,6 +165,11 @@ image.onerror = function () {
     card.appendChild(movieGenre);
     card.appendChild(movieRating);
     card.appendChild(movieReview);
+    if (movie.date) {
+    const movieDate = document.createElement("p");
+    movieDate.textContent = "Added: " + movie.date;
+    card.appendChild(movieDate);
+}
     card.appendChild(upvoteButton);
     card.appendChild(downvoteButton);
 
@@ -226,3 +233,19 @@ existingMovies.forEach(function (card) {
 savedMovies.forEach(function (movie) {
     displayMovie(movie);
 });
+const averageRating = document.getElementById("average-rating");
+
+function updateAverage() {
+    if (savedMovies.length === 0) {
+        return;
+    }
+
+    const total = savedMovies.reduce(function (sum, movie) {
+        return sum + movie.rating;
+    }, 0);
+
+    const average = total / savedMovies.length;
+    averageRating.textContent = "Average rating of added movies: " + average.toFixed(1) + "/10";
+}
+
+updateAverage();

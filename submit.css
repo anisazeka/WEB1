@@ -331,7 +331,7 @@ button:focus-visible {
 }
 
 .movie-card button {
-    padding: 10px 15px;
+    padding: 10px;
     margin: 10px 5px;
     border: none;
     border-radius: 6px;
