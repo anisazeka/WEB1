@@ -56,10 +56,10 @@ function validateForm() {
 
     const currentYear = new Date().getFullYear();
 
-if (year.value === "" || year.value < 1900 ||
-    year.value > currentYear || year.value % 1 !== 0) {
-    return "Release year must be a whole number between 1900 and " + currentYear + ".";
-}
+    if (year.value === "" || year.value < 1900 ||
+        year.value > currentYear || year.value % 1 !== 0) {
+        return "Release year must be a whole number between 1900 and " + currentYear + ".";
+    }
 
     if (genre.value === "") {
         return "Please select a genre.";
@@ -108,26 +108,26 @@ form.addEventListener("submit", function (event) {
     savedMovies.push(movie);
     localStorage.setItem("cinematchMovies", JSON.stringify(savedMovies));
 
-  displayMovie(movie);
-  updateAverage();
-form.reset();
+    displayMovie(movie);
+    updateAverage();
+    form.reset();
 
-formMessage.textContent = "Movie suggestion added successfully!";
-formMessage.style.color = "#28583F";
+    formMessage.textContent = "Movie suggestion added successfully!";
+    formMessage.style.color = "#28583F";
 });
 
 function displayMovie(movie) {
     const card = document.createElement("article");
     card.className = "movie-card";
 
-   const image = document.createElement("img");
-image.src = movie.poster || "images/cinema.png";
-image.alt = movie.title + " movie poster";
+    const image = document.createElement("img");
+    image.src = movie.poster || "images/cinema.png";
+    image.alt = movie.title + " movie poster";
 
-image.onerror = function () {
-    image.onerror = null;
-    image.src = "images/cinema.png";
-};
+    image.onerror = function () {
+        image.onerror = null;
+        image.src = "images/cinema.png";
+    };
 
 
     const movieTitle = document.createElement("h3");
@@ -166,10 +166,10 @@ image.onerror = function () {
     card.appendChild(movieRating);
     card.appendChild(movieReview);
     if (movie.date) {
-    const movieDate = document.createElement("p");
-    movieDate.textContent = "Added: " + movie.date;
-    card.appendChild(movieDate);
-}
+        const movieDate = document.createElement("p");
+        movieDate.textContent = "Added: " + movie.date;
+        card.appendChild(movieDate);
+    }
     card.appendChild(upvoteButton);
     card.appendChild(downvoteButton);
 
