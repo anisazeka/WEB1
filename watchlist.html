@@ -1,27 +1,31 @@
 <!DOCTYPE html>
-<html lang="sq">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your saved movies, notes and progress on CineMatch.">
 
-    <title>CineMatch | My Watchlist</title>
-
+    <title>Watchlist - CineMatch</title>
+    <link rel="icon" hred="images/logo.png">
     <link rel="stylesheet" href="watchlist.css">
 </head>
 
 <body>
     <header class="main-header">
         <div class="logo">
-            <img src="images/Logo.png" alt="CineMatch Logo">
+            <img src="images/logo.png" alt="CineMatch logo" width="50">
+            <h1>CineMatch</h1>
         </div>
 
-        <nav class="main-nav">
-            <a href="index.html">Home</a>
-            <a href="catalog.html">Catalog</a>
-            <a href="match.html">Quiz</a>
-            <a href="watchlist.html" class="active">Watchlist</a>
-            <a href="submit.html">Submit</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="match.html">Quiz</a></li>
+                <li><a href="watchlist.html" class="active">Watchlist</a></li>
+                <li><a href="submit.html">Submit</a></li>
+            </ul>
         </nav>
 
         <div class="search-box">
@@ -303,21 +307,11 @@
         </aside>
     </main>
 
-    <footer class="main-footer">
-        <div class="footer-content">
-            <p>Discover your next favorite movie.</p>
-            <p>&copy; 2026 CineMatch. All rights reserved</p>
-
-            <nav class="footer-nav">
-                <a href="index.html">Home</a>
-                <a href="catalog.html">Catalog</a>
-                <a href="match.html">Quiz</a>
-                <a href="watchlist.html">Watchlist</a>
-                <a href="submit.html">Submit</a>
-            </nav>
-        </div>
+    <footer>
+        <p>&copy; 2026 CineMatch. All rights reserved</p>
     </footer>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="movies.js"></script>
     <script src="watchlist.js"></script>
 </body>
 

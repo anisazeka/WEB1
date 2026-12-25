@@ -1,4 +1,39 @@
-/*Selecting HTML elements*/
+
+/* Selecting HTML elements */
+
+/* Filmat e shtuar nga Quiz-i dhe Catalog-u */
+const savedTitles = JSON.parse(localStorage.getItem("watchlist")) || [];
+const watchlistGrid = document.querySelector(".movie-grid");
+
+savedTitles.forEach(title => {
+    const movie = movies.find(m => m.title === title);
+
+    const alreadyShown = Array.from(
+        watchlistGrid.querySelectorAll(".movie-card h2")
+    ).some(h2 => h2.textContent === title);
+
+    if (!movie || alreadyShown) {
+        return;
+    }
+
+    watchlistGrid.insertAdjacentHTML("beforeend", `
+        <article class="movie-card" data-status="to-watch"
+            data-genre="${movie.genre.toLowerCase()}"
+            data-year="${movie.year}" data-rating="0">
+            <img src="${movie.image}" alt="${movie.title} Poster">
+            <div class="movie-info">
+                <h2>${movie.title}</h2>
+                <p class="movie-year">${movie.year} · ${movie.genre}</p>
+                <p class="movie-description">Added from the quiz or the catalog.</p>
+                <div class="movie-footer">
+                    <span class="movie-status to-watch">To-Watch</span>
+                    <span class="movie-rating empty-stars">☆☆☆☆☆</span>
+                </div>
+                <button class="details-btn" type="button">View Details</button>
+            </div>
+        </article>
+    `);
+});
 
 const movieCards = document.querySelectorAll(".movie-card");
 const filterButtons = document.querySelectorAll(".filter-btn");
@@ -16,7 +51,7 @@ const selectedRating = document.getElementById("selected-rating");
 const personalNotes = document.getElementById("personal-notes");
 const watchlistNotes = document.getElementById("watchlist-notes");
 
-/*filtering movies*/
+/* Filtering movies */
 
 let activeFilter = "all";
 
@@ -69,12 +104,12 @@ filterButtons.forEach(button => {
     });
 });
 
-/*search and genre filter*/
+/* Search and genre filter */
 
 searchInput.addEventListener("input", filterMovies);
 genreSelect.addEventListener("change", filterMovies);
 
-/*sorting movies*/
+/* Sorting movies */
 
 sortSelect.addEventListener("change", () => {
     const movieGrid = document.querySelector(".movie-grid");
@@ -104,7 +139,7 @@ sortSelect.addEventListener("change", () => {
     cardsArray.forEach(card => movieGrid.appendChild(card));
 });
 
-/*displaying movie details*/
+/* Displaying movie details */
 
 function showMovieDetails(card) {
     const title = card.querySelector("h2").textContent;
@@ -129,7 +164,7 @@ function showMovieDetails(card) {
         localStorage.getItem("notes-" + title) || "";
 }
 
-/*content view details buttons*/
+/* Content view details buttons */
 
 document.querySelectorAll(".details-btn").forEach(button => {
 
@@ -139,7 +174,7 @@ document.querySelectorAll(".details-btn").forEach(button => {
     });
 });
 
-/*saving personal and watchlist notes*/
+/* Saving personal and watchlist notes */
 
 personalNotes.addEventListener("input", () => {
 
@@ -161,7 +196,7 @@ watchlistNotes.addEventListener("input", () => {
     );
 });
 
-/*watchlist progress*/
+/* Watchlist progress */
 
 function updateProgress() {
 
@@ -171,9 +206,9 @@ function updateProgress() {
         card.dataset.status === "watched"
     ).length;
 
-    const percentage = Math.round(
-        (watchedMovies / totalMovies) * 100
-    );
+    const percentage = totalMovies > 0
+        ? Math.round((watchedMovies / totalMovies) * 100)
+        : 0;
 
     document.querySelector(".progress-info span:last-child").textContent =
         `${watchedMovies} / ${totalMovies}`;
@@ -185,12 +220,12 @@ function updateProgress() {
         percentage + "% completed";
 }
 
-/*initial setup*/
+/* Initial setup */
 
-//show the first movie details when the page opens
+// Show the first movie details when the page opens
 if (movieCards.length > 0) {
     showMovieDetails(movieCards[0]);
 }
 
-//update progress when the page opens
+// Update progress when the page opens
 updateProgress();
