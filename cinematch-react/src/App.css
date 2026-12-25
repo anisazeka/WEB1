@@ -7,42 +7,60 @@ header {
   position: sticky;
   top: 0;
   z-index: 10;
-  min-height: 90px;
+  background-color: #390E14;
+  color: #E4BC77;
   padding: 0 60px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  background: #390e14;
-  border-bottom: 2px solid #b88a44;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #88531C;
 }
 
 .logo {
-  color: #e4bc77;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-header nav {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 5px;
 }
 
-header nav a {
-  padding: 10px 15px;
-  color: #e4bc77;
+.logo img {
+  width: 70px;
+  height: auto;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  color: #E4BC77;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  display: block;
+  padding: 22px 18px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #F6E1B5;
   text-decoration: none;
-  font-size: 14px;
-  transition: 0.3s ease;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-header nav a:hover,
-header nav a.active {
-  color: #fff0d2;
-  background: #650f1a;
-  border-radius: 5px;
+nav a:hover,
+nav a:focus,
+nav a:active {
+  color: #FFF1D6;
+  background-color: #650F1A;
 }
 
 /* =========================
@@ -137,6 +155,8 @@ header nav a.active {
 
 #quiz-form button:disabled,
 .btn:disabled {
+  color: #FAEBD5;
+  background: #820F21;
   opacity: 0.7;
   cursor: not-allowed;
   transform: none;
@@ -230,16 +250,16 @@ header nav a.active {
 ========================= */
 
 footer {
-  margin-top: auto;
-  padding: 30px 24px;
-  color: #e4bc77;
+  background-color: #390E14;
+  color: #F2D1B8;
   text-align: center;
-  background: #390e14;
-  border-top: 2px solid #b88a44;
+  padding: 30px 24px;
+  border-top: 2px solid #88531C;
 }
 
 footer p {
   margin: 0;
+  font-size: 14px;
 }
 
 /* =========================
@@ -248,56 +268,28 @@ footer p {
 
 @media (max-width: 900px) {
   header {
-    padding: 15px 25px;
     flex-direction: column;
-    gap: 12px;
-  }
-
-  header nav {
     justify-content: center;
-    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 16px 14px;
   }
 
-  .quiz h1 {
-    font-size: 44px;
-  }
-
-  #movie-list {
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  nav a {
+    padding: 8px 12px;
   }
 }
 
 @media (max-width: 500px) {
-  header {
-    padding: 15px;
+  .logo img {
+    width: 60 px;
   }
 
-  header nav {
+  nav ul {
     gap: 4px;
   }
 
-  header nav a {
-    padding: 8px;
-    font-size: 12px;
-  }
-
-  .quiz {
-    padding: 45px 15px;
-  }
-
-  .quiz h1 {
-    font-size: 38px;
-  }
-
-  #quiz-form {
-    padding: 20px;
-  }
-
-  .results {
-    padding: 35px 15px;
-  }
-
-  #movie-list {
-    grid-template-columns: 1fr;
+  nav a {
+    font-size: 14px;
+    padding: 8px 5px;
   }
 }

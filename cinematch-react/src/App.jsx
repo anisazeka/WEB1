@@ -1,6 +1,8 @@
-
 import { useState } from 'react'
 import './App.css'
+import {Button, Container} from 'react-bootstrap'
+import Header from './components/Header.jsx'
+import MovieCard from './components/MovieCard.jsx'
 
 const movies = [
   // COMEDY
@@ -35,8 +37,8 @@ const movies = [
   { title: "Divergent", year: 2014, genre: "Sci-Fi", minutes: 139, mood: "excited", image: "https://m.media-amazon.com/images/M/MV5BMTYxMzYwODE4OV5BMl5BanBnXkFtZTgwNDE5MzE2MDE@._V1_.jpg" },
   { title: "Passengers", year: 2016, genre: "Sci-Fi", minutes: 116, mood: "sad", image: "https://m.media-amazon.com/images/M/MV5BYzRjNTFmMzQtM2JhZi00ZTI0LTlhMjMtNzQ4YWRhZGVmZWRmXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
   { title: "Jurassic World", year: 2015, genre: "Sci-Fi", minutes: 124, mood: "excited", image: "https://m.media-amazon.com/images/M/MV5BNzBhNzlkM2UtZTQyOC00NjUyLTkzMmMtNDQ1YTM5N2NmMGE5XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
-  { title: "Finch", year: 2021, genre: "Sci-Fi", minutes: 115, mood: "sad", image: "https://m.media-amazon.com/images/M/MV5BYjhhMGVkN2MtNDA3OC00M2E5LTg3ODYtZGJiNmIwMWYyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
-  { title: "Project Hail Mary", year: 2026, genre: "Sci-Fi", minutes: 156, mood: "excited", image: "https://m.media-amazon.com/images/M/MV5BNTkwNzJiYTctNzI3Ni00NjE1LTlhYjktY2Q5MTdmMWFmNzcxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
+  { title: "Finch", year: 2021, genre: "Sci-Fi", minutes: 115, mood: "sad", image: "https://m.media-amazon.com/images/M/MV5BYjhhMGVkN2MtNDA3OC00M2E5LTg3ODYtZGJiNmIwNmQwMWYyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
+  { title: "Project Hail Mary", year: 2026, genre: "Sci-Fi", minutes: 156, mood: "excited", image: "https://m.media-amazon.com/images/M/MV5BNTkwNzJiYTctNzI3NC00NjE1LTlhYjktY2Q5MTdmMWFmNzcxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
 
   // ROMANCE
   { title: "About Time", year: 2013, genre: "Romance", minutes: 123, mood: "happy", image: "https://m.media-amazon.com/images/M/MV5BMTA1ODUzMDA3NzFeQTJeQWpwZ15BbWU3MDgxMTYxNTk@._V1_.jpg" },
@@ -50,13 +52,13 @@ const movies = [
   { title: "Scream", year: 1996, genre: "Horror", minutes: 111, mood: "scared", image: "https://m.media-amazon.com/images/M/MV5BMjA2NjU5MTg5OF5BMl5BanBnXkFtZTgwOTkyMzQxMDE@._V1_FMjpg_UX1000_.jpg" },
   { title: "Truth or Dare", year: 2018, genre: "Horror", minutes: 100, mood: "scared", image: "https://m.media-amazon.com/images/M/MV5BMmFkMmJhNzItNzllOS00NjBmLTgyNTgtZjQxZDExZmMyZGU4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
   { title: "Fantasy Island", year: 2020, genre: "Horror", minutes: 109, mood: "scared", image: "https://m.media-amazon.com/images/M/MV5BMjhiNGM2NGQtNDlkNi00NTg4LWFlNTctMTE0ODNlOWY3NWI5XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
-  { title: "Under Paris", year: 2024, genre: "Horror", minutes: 104, mood: "scared", image: "https://m.media-amazon.com/images/M/MV5BMDM5ODBiN2ItOTk4Yi00NzgyLTQ5NjItYzhjYTc2ODE4ZTE4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
+  { title: "Under Paris", year: 2024, genre: "Horror", minutes: 104, mood: "scared", image: "https://m.media-amazon.com/images/M/MV5BMDM5ODBiN2ItOTk4Yi00NzgyLWE2YTktYzhjYTc2ODE4ZTE4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
 
   // THRILLER
   { title: "Inception", year: 2010, genre: "Thriller", minutes: 148, mood: "excited", image: "https://m.media-amazon.com/images/M/MV5BMjExMjkwNTQ0Nl5BMl5BanBnXkFtZTcwNTY0OTk1Mw@@._V1_.jpg" },
   { title: "Carry On", year: 2024, genre: "Thriller", minutes: 119, mood: "scared", image: "https://m.media-amazon.com/images/M/MV5BNTNkMjQzNmQtNzE4ZC00NDlmLTkyYjAtZDZkYTQ5NjBmYThlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
   { title: "Page Eight", year: 2011, genre: "Thriller", minutes: 104, mood: "sad", image: "https://m.media-amazon.com/images/M/MV5BY2ZhYWY2OGEtYTA2NC00YzJkLTlhNDQtMGNlMjYzOGQwZTE3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
-  { title: "Always and Forever", year: 2020, genre: "Thriller", minutes: 95, mood: "scared", image: "https://m.media-amazon.com/images/M/MV5BYThmZDVkYTItZTU0Ny00YWJlLWI0MGItZjY5MmVlNGM1MmM1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
+  { title: "Always and Forever", year: 2020, genre: "Thriller", minutes: 95, mood: "scared", image: "https://m.media-amazon.com/images/M/MV5BYThmZDVkYTItZTUyNy00YWJlLWI0MGItZjY5MmVlNGM1MmM1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" },
   { title: "The Platform", year: 2019, genre: "Thriller", minutes: 94, mood: "scared", image: "https://m.media-amazon.com/images/M/MV5BYjUyZjNmYmMtNjA1My00ZWMyLTliZGQtODgzZjIxM2Y4NGI1XkEyXkFqcGc@._V1_.jpg" }
 ]
 
@@ -194,7 +196,7 @@ function App() {
 
     if (alreadyAdded) return
 
-    savedMovies.push(selectedMovie)
+    savedMovies.push(title)
 
     localStorage.setItem(
       "watchlist",
@@ -206,19 +208,7 @@ function App() {
 
   return (
     <>
-      <header>
-        <a href="../index.html" className="logo">CineMatch</a>
-
-        <nav>
-          <ul>
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="./">Quiz</a></li>
-            <li><a href="../catalog.html">Catalog</a></li>
-            <li><a href="../watchlist.html">My list</a></li>
-            <li><a href="../submit.html">Suggest a Movie</a></li>
-          </ul>
-        </nav>
-      </header>
+      <Header activePage="Quiz" /> 
 
       <main>
         <section className="quiz">
@@ -285,58 +275,38 @@ function App() {
             </select>
 
             <div className="buttons">
-              <button type="submit" className="btn">Find movies</button>
-              <button
+              <Button type="submit" className="btn">Find movies</Button>
+              <Button
                 type="button"
                 className="btn btn-secondary"
                 onClick={handleReset}
               >
                 Start over
-              </button>
+              </Button>
             </div>
           </form>
         </section>
 
-        <section className="results">
+        <Container as="section" className="results">
           <h2>Results</h2>
           <p id="message">{message}</p>
 
           <div id="movie-list">
-            {results.map(movie => {
-              const percent = Math.round(
-                (movie.score / selectedCount) * 100
-              )
-
-              const isAdded = addedMovies.includes(movie.title)
-
-              return (
-                <article className="card" key={movie.title}>
-                  <img
-                    src={movie.image}
-                    alt={`Poster of ${movie.title}`}
-                  />
-
-                  <h3>{movie.title}</h3>
-                  <p>{movie.genre} · {movie.year} · {movie.minutes} min</p>
-                  <p className="score">Match: {percent}%</p>
-
-                  <button
-                    className="btn add"
-                    type="button"
-                    onClick={() => addToWatchlist(movie.title)}
-                    disabled={isAdded}
-                  >
-                    {isAdded ? '✓ Added' : '+ Add to list'}
-                  </button>
-                </article>
-              )
-            })}
+            {results.map(movie => (
+              <MovieCard
+               key={movie.title}
+               movie={movie}
+               percent={Math.round((movie.score / selectedCount) * 100)}
+               isAdded={addedMovies.includes(movie.title)}
+               onAdd={addToWatchlist}
+              />
+            ))}
           </div>
-        </section>
+        </Container>
       </main>
 
       <footer>
-        <p>&copy; 2026 CineMatch - Projekt ekipor</p>
+        <p>&copy; 2026 CineMatch. All rights reserved.</p>
       </footer>
     </>
   )
