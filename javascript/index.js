@@ -73,7 +73,7 @@ const yearText = document.querySelector("#year");
 yearText.textContent = today.getFullYear();
 
 const startOfYear = new Date(today.getFullYear(), 0, 0);
-const dayOfYear = Math.round((today - startOfYear) / (1000 * 60 * 60 * 24));
+const dayOfYear = Math.floor((today - startOfYear) / (1000 * 60 * 60 * 24));
 const movie = movies[dayOfYear % movies.length];
 
 const movieCard = document.querySelector("#movie-of-day");
