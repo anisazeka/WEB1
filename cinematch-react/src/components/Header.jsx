@@ -20,7 +20,7 @@ function Header({activePage}) {
                 <ul>
                     {links.map(link =>(
                         <li key={link.name}>
-                            <a href={link.href} className={link.name === activePage ? 'active' : ""}>
+                            <a href={link.href} className={link.name === activePage ? 'active' : ''}>
                                 {link.name}
                             </a>
                         </li>
