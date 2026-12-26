@@ -126,7 +126,8 @@
          message.textContent = "We found " + results.length + " movies for you:";
 
          list.innerHTML = results.map(function (m) {
-          const percent = (m.score / 4) * 100;
+          const chosen = Object.values(choices).filter(Boolean).length;
+          const percent = Math.round((m.score / chosen) * 100);
           return `
              <article class="card">
               <img src="${m.image}" alt="Poster of ${m.title}">

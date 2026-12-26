@@ -4,23 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="CineMatch Quiz – pick your preferences and find your movie.">
-  <title>CineMatch – Quiz</title>
+  <title>Quiz - CineMatch</title>
+  <link rel="icon" href="images/logo.png">
   <link rel="stylesheet" href="match.css">
 </head>
 <body>
 
   <header>
-    <a href="index.html" class="logo">CineMatch</a>
+    <div class="logo">
+        <img src="images/logo.png" alt="CineMatch logo" width="50">
+        <h1>CineMatch</h1>
+    </div>
     <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="match.html" class="active">Quiz</a></li>
-        <li><a href="catalog.html">Catalog</a></li>
-        <li><a href="watchlist.html">My list</a></li>
-        <li><a href="submit.html">Suggest a Movie</a></li>
-      </ul>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Catalog</a></li>
+            <li><a href="match.html" class="active" aria-current="page">Quiz</a></li>
+            <li><a href="watchlist.html">Watchlist</a></li>
+            <li><a href="submit.html">Submit</a></li>
+        </ul>
     </nav>
-  </header>
+</header>
 
   <main>
     <section class="quiz">
@@ -81,8 +85,8 @@
     </main>
 
            <footer>
-              <p>&copy; 2026 CineMatch - Projekt ekipor</p>
-           </footer>
+    <p>&copy; 2026 CineMatch. All rights reserved.</p>
+</footer>
 
            <script src="match.js"></script>
 </body>
