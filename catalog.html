@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse, search and compare movies in the CineMatch catalog.">
+    <title>Catalog - CineMatch</title>
+
+    <link rel="stylesheet" href="catalog.css">
+    <link rel="icon" href="image/C-logo.png">
+</head>
+<body>
+    <header>
+        <div class="logo">
+          <img src="image/C-logo.png" alt="CineMatch logo" width="50">   
+           <h1>CineMatch</h1>
+        </div>
+
+        <nav>
+           <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="catalog.html" class="active" aria-current="page">Catalog</a></li>
+              <li><a href="match.html">Quiz</a></li>
+              <li><a href="watchlist.html">Watchlist</a></li>
+              <li><a href="submit.html">Submit</a></li>
+           </ul>
+    </nav>
+   </header>
+
+        <section class="hero">
+            <h1>Movie Catalog</h1>
+            <p>Search, discover and find your next favorite.</p>
+
+        </section>
+
+        <main>
+            <div class="toolbar">
+                <input type="search" id="search" placeholder="Movies, genres, title" aria-label="Search the catalog">
+                <select id="sort" aria-label="Sort by">
+                <option value="">Sort by</option>
+                <option value="title">Title (A–Z)</option>
+                <option value="year">Year (newest)</option>
+                <option value="rating">Rating (highest)</option>
+        </select>
+        
+            </div>
+            <div class="chips" id="chips"></div>
+
+            <div class="layout">
+                <section class="trending">
+                    <h2>Trending now</h2>
+                    <div class="row" id="movie-row"></div>
+                    <p id="empty" hidden>No movies found. Try another search or filter.</p>
+                    <button type="button" class="arrow prev" id="prev" aria-label="Show previous movies">&#8249;</button>
+                    <button type="button" class="arrow next" id="next" aria-label="Show more movies">&#8250;</button>
+                </section>
+
+                <aside>
+                    <h2>Selection Details &amp; Notes</h2>
+                    <div class="panel">
+                        <h3><svg class="ic" viewBox="0 0 24 24"><path d="M3 10h18v11H3zM3 8l-1-4 17-3 1 4z"/></svg>Selected Movie</h3>
+                        <p id="details">Select a movie to view its details.</p>
+                        <button type="button" id="watched-btn" hidden></button>
+                        <label for="personal-notes"><svg class="ic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 2h14v20H5zM8 7h8v2H8zM8 11h8v2H8zM8 15h5v2H8z"/></svg>Personal Notes</label>
+                        <textarea id="personal-notes" rows="3" placeholder="Write your thoughts about this movie..." disabled></textarea>
+                        <label for="watchlist-notes"><svg class="ic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3h18v18H3zM6 7h2v2H6zM10 7h8v2h-8zM6 11h2v2H6zM10 11h8v2h-8zM6 15h2v2H6zM10 15h8v2h-8z"/></svg>Watchlist Notes</label>
+                        <textarea id="watchlist-notes" rows="3" placeholder="Write your general watchlist notes..."></textarea>
+                    </div>
+
+                    <div class="progress">
+                        <h3><svg class="ic" viewBox="0 0 24 24"><path d="M3 13h4v8H3zM10 8h4v13h-4zM17 3h4v18h-4z"/></svg>Watchlist Progress</h3>
+                        <p class="split"><span>Movies Watched</span><span id="count">0 / 0</span></p>
+                        <div class="bar"><div id="fill"></div></div>
+                        <p id="percent">0% completed</p>
+                    </div>
+                </aside>
+            </div>
+
+            <p id="toast" role="status"></p>
+            <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+            <h2>Catalog Performance &amp; Match Score Comparison Table</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Movie Title</th>
+                            <th>CineMatch Score</th>
+                            <th>Release Year</th>
+                            <th>Genre Match %</th>
+                            <th>User Rating</th>
+                            <th>Popularity Rank</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Whiplash</td>
+                            <td>94%</td>
+                            <td>2014</td>
+                            <td>96%</td>
+                            <td>8.5</td>
+                            <td>#5</td>
+                        </tr>
+                        <tr>
+                            <td>Inception</td>
+                            <td>97%</td>
+                            <td>2010</td>
+                            <td>98%</td>
+                            <td>8.8</td>
+                            <td>#2</td>
+                        </tr>
+                        <tr>
+                            <td>The Matrix</td>
+                            <td>91%</td>
+                            <td>1999</td>
+                            <td>95%</td>
+                            <td>8.7</td>
+                            <td>#12</td>
+                        </tr>
+                        <tr>
+                             <td>The Grand Budapest Hotel</td>
+                             <td>89%</td>
+                             <td>2014</td>
+                             <td>94%</td>
+                             <td>8.1</td>
+                             <td>#28</td>
+                        </tr>
+                        <tr>
+                            <td>Good Will Hunting</td>
+                            <td>96%</td>
+                            <td>1997</td>
+                            <td>99%</td>
+                            <td>8.3</td>
+                            <td>#8</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">Total Movies in Catalog: 40</td>
+                            <td colspan="2">Average CineMatch score: 93%</td>
+                            <td colspan="2">Data Refresh: December 2026</td>
+                            </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2026 CineMatch. All rights reserved.</p>
+        </footer>
+        <script src="catalog.js"></script>
+</body>
+</html>
+
+    
