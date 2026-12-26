@@ -1,0 +1,466 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #EBD9C2;
+    color: #241510;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+
+h1 {
+    font-size: 40px;
+}
+
+h2 {
+    font-size: 30px;
+}
+
+h3 {
+    font-size: 24px;
+}
+
+p {
+    font-size: 15px;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #390E14;
+    color: #E4BC77;
+    padding: 0 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #88531C;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.logo img {
+    width: 70px;
+    height: auto;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+    color: #E4BC77;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    display: block;
+    padding: 22px 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #F6E1B5;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+nav a:hover,
+nav a:focus,
+nav a.active {
+    color: #FFF1D6;
+    background-color: #650F1A;
+}
+
+main {
+    width: 100%;
+}
+
+.submit-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 560px));
+    justify-content: center;
+    gap: 30px;
+    padding: 60px 25px;
+    align-items: stretch;
+    animation: fadeIn 0.8s;
+    background:
+        linear-gradient(rgba(57, 14, 20, 0.65), rgba(80, 0, 20, 0.75)),
+        url("images/cinema.png") center / cover no-repeat;
+}
+
+.submit-form,
+.live-preview {
+    background-color: #F5DFC4;
+    border: 1px solid #D8B894;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 16px 34px rgba(57, 14, 20, 0.35);
+    overflow-wrap: anywhere;
+}
+
+.submit-form h2,
+.live-preview h2 {
+    color: #500014;
+    font-style: italic;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+#suggestion-form div {
+    margin-bottom: 15px;
+}
+
+#suggestion-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 700;
+    color: #3B251C;
+}
+
+#suggestion-form input,
+#suggestion-form select,
+#suggestion-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #D8B894;
+    border-radius: 8px;
+    background-color: #FAEBD5;
+    color: #241510;
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+}
+
+#suggestion-form input:focus,
+#suggestion-form select:focus,
+#suggestion-form textarea:focus {
+    outline: 2px solid #CF9B47;
+    outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #CF9B47;
+    outline-offset: 3px;
+}
+
+#suggestion-form button {
+    padding: 12px 28px;
+    border: 1px solid #E4BC77;
+    border-radius: 24px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFF1D6;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#suggestion-form button[type="submit"] {
+    background-color: #820F21;
+    margin-right: 10px;
+    box-shadow: 0 0 18px rgba(165, 28, 48, 0.35);
+}
+
+#suggestion-form button[type="reset"] {
+    background-color: #634638;
+    border-color: #88531C;
+}
+
+#suggestion-form button[type="submit"]:hover {
+    background-color: #A51C30;
+    transform: translateY(-2px);
+}
+
+#suggestion-form button[type="reset"]:hover {
+    background-color: #755342;
+    transform: translateY(-2px);
+}
+
+.preview-card {
+    background-color: #FAEBD5;
+    border: 1px solid #D8B894;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.preview-card h3 {
+    color: #650F1A;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.preview-card p {
+    color: #3B251C;
+    margin: 10px 0;
+}
+
+#preview-poster {
+    width: 230px;
+    max-width: 100%;
+    height: 345px;
+    margin: 0 auto;
+    background-color: #EBD9C2;
+    border: 1px solid #D8B894;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #634638;
+    font-style: italic;
+}
+
+#preview-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#preview-rating {
+    color: #805408;
+    font-weight: 700;
+}
+
+#preview-review {
+    font-style: italic;
+    color: #634638;
+}
+
+.community-suggestions {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 24px 70px;
+}
+
+.community-suggestions h2 {
+    font-size: 40px;
+    font-style: italic;
+    color: #500014;
+    text-align: center;
+    margin: 0;
+}
+
+.community-suggestions h2::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 2px;
+    margin: 6px auto 0;
+    background: linear-gradient(90deg, transparent, #B88A44, transparent);
+}
+
+.community-suggestions>p {
+    margin: 14px 0 30px;
+    text-align: center;
+    font-style: italic;
+    color: #634638;
+}
+
+#suggestions-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.movie-card {
+    background-color: #F5DFC4;
+    border: 1px solid #D8B894;
+    border-top: 4px solid #820F21;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    box-shadow: 0 4px 14px rgba(57, 14, 20, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+
+.movie-card img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border: 2px solid #B88A44;
+    border-radius: 8px;
+}
+
+.movie-card h3 {
+    color: #650F1A;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.movie-card p {
+    color: #3B251C;
+    margin: 8px 0;
+}
+
+.movie-card p:nth-child(6) {
+    color: #805408;
+    font-weight: 700;
+}
+
+.movie-card p:last-of-type {
+    min-height: 40px;
+}
+
+.movie-card button {
+    padding: 10px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFF1D6;
+    cursor: pointer;
+}
+
+.upvote-button {
+    background-color: #28583F;
+}
+
+.downvote-button {
+    background-color: #820F21;
+}
+
+.upvote-button:hover {
+    background-color: #1D422F;
+}
+
+.downvote-button:hover {
+    background-color: #A51C30;
+}
+
+footer {
+    background-color: #390E14;
+    color: #F2D1B8;
+    text-align: center;
+    padding: 30px 24px;
+    border-top: 2px solid #88531C;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.movie-card:hover {
+    transform: translateY(-6px);
+    border-color: #B88A44;
+    box-shadow: 0 12px 26px rgba(57, 14, 20, 0.18);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+
+
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 16px 14px;
+    }
+
+    nav a {
+        padding: 8px 12px;
+    }
+
+    .submit-layout {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 40px 16px;
+    }
+
+    .submit-form,
+    .live-preview {
+        padding: 22px;
+    }
+
+    .community-suggestions {
+        padding: 30px 16px 50px;
+    }
+
+    .community-suggestions h2 {
+        font-size: 32px;
+    }
+
+    #suggestions-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .logo img {
+        width: 60px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    nav ul {
+        gap: 4px;
+    }
+
+    nav a {
+        font-size: 14px;
+        padding: 8px 5px;
+    }
+
+    .submit-layout {
+        padding: 25px 15px;
+    }
+
+    .submit-form,
+    .live-preview {
+        padding: 15px;
+    }
+
+    #suggestion-form button {
+        padding: 10px 16px;
+    }
+
+    #suggestions-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .movie-card {
+        min-width: 0;
+    }
+}
