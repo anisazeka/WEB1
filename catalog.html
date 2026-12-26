@@ -25,10 +25,7 @@
               <li><a href="submit.html">Submit</a></li>
            </ul>
     </nav>
-
-   <!-- <input type="search" id="top-search" class="top-search" placeholder="Search movies..." aria-label="Search movies">  -->
    </header>
-
 
         <section class="hero">
             <h1>Movie Catalog</h1>
@@ -38,14 +35,14 @@
 
         <main>
             <div class="toolbar">
-                <input type="search" id="search" placeholder="Movies, series, genres and people" aria-label="Search the catalog">
+                <input type="search" id="search" placeholder="Movies, genres, title" aria-label="Search the catalog">
                 <select id="sort" aria-label="Sort by">
-    <option value="">Sort by</option>
-    <option value="title">Title (A–Z)</option>
-    <option value="year">Year (newest)</option>
-    <option value="minutes">Duration (shortest)</option>
-</select>
-                <!--<select id="genre" aria-label="Genre"><option value="">Genre</option></select>-->
+                <option value="">Sort by</option>
+                <option value="title">Title (A–Z)</option>
+                <option value="year">Year (newest)</option>
+                <option value="rating">Rating (highest)</option>
+        </select>
+        
             </div>
             <div class="chips" id="chips"></div>
 
@@ -79,6 +76,9 @@
                 </aside>
             </div>
 
+            <p id="toast" role="status"></p>
+            <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
             <h2>Catalog Performance &amp; Match Score Comparison Table</h2>
             <div class="table-wrap">
                 <table>
@@ -94,51 +94,51 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Pulp Fiction</td>
+                            <td>Whiplash</td>
                             <td>94%</td>
-                            <td>1994</td>
+                            <td>2014</td>
                             <td>96%</td>
-                            <td>9.2</td>
+                            <td>8.5</td>
                             <td>#5</td>
                         </tr>
                         <tr>
-                            <td>The GodFather</td>
+                            <td>Inception</td>
                             <td>97%</td>
-                            <td>1972</td>
+                            <td>2010</td>
                             <td>98%</td>
-                            <td>9.2</td>
+                            <td>8.8</td>
                             <td>#2</td>
                         </tr>
                         <tr>
-                            <td>Spirited Away</td>
+                            <td>The Matrix</td>
                             <td>91%</td>
-                            <td>2001</td>
+                            <td>1999</td>
                             <td>95%</td>
-                            <td>8.6</td>
+                            <td>8.7</td>
                             <td>#12</td>
                         </tr>
                         <tr>
-                             <td>Amélie</td>
+                             <td>The Grand Budapest Hotel</td>
                              <td>89%</td>
-                             <td>2001</td>
+                             <td>2014</td>
                              <td>94%</td>
-                             <td>8.3</td>
+                             <td>8.1</td>
                              <td>#28</td>
                         </tr>
                         <tr>
-                            <td>Parasite</td>
+                            <td>Good Will Hunting</td>
                             <td>96%</td>
-                            <td>2019</td>
+                            <td>1997</td>
                             <td>99%</td>
-                            <td>8.5</td>
+                            <td>8.3</td>
                             <td>#8</td>
                         </tr>
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="2">Total Movies in Catalog: 12,455</td>
-                            <td colspan="2">Average CineMatch score: 88%</td>
-                            <td colspan="2">Data Refresh: Yesterday</td>
+                            <td colspan="2">Total Movies in Catalog: 40</td>
+                            <td colspan="2">Average CineMatch score: 93%</td>
+                            <td colspan="2">Data Refresh: December 2026</td>
                             </tr>
                     </tfoot>
                 </table>
@@ -147,7 +147,6 @@
         <footer>
             <p>&copy; 2026 CineMatch. All rights reserved.</p>
         </footer>
-        <script src="pictures.js"></script>
         <script src="catalog.js"></script>
 </body>
 </html>
