@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CineMatch Quiz – pick your preferences and find your movie.">
+  <title>Quiz - CineMatch</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="match.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+        <img src="images/logo.png" alt="CineMatch logo" width="50">
+        <h1>CineMatch</h1>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Catalog</a></li>
+            <li><a href="match.html" class="active" aria-current="page">Quiz</a></li>
+            <li><a href="watchlist.html">Watchlist</a></li>
+            <li><a href="submit.html">Submit</a></li>
+        </ul>
+    </nav>
+</header>
+
+  <main>
+    <section class="quiz">
+        <h1>Movie Quiz</h1>
+        <p>Choose what you like and we'll find the movie for you.</p>
+
+        <form id="quiz-form">
+            <label for="mood">What's your mood?</label>
+            <select id="mood">
+                         <option value="">-- Select --</option>
+                          <option value="happy">Happy</option>
+                          <option value="sad">Sad</option>
+                          <option value="excited">Excited</option>
+                          <option value="scared">Scared</option>
+            </select>
+
+            <label for="genre">Which genre do you prefer?</label>
+            <select id="genre">
+                           <option value="">-- Select --</option>
+                           <option value="Comedy">Comedy</option>
+                           <option value="Drama">Drama</option>
+                           <option value="Animation">Animation</option>
+                           <option value="Action">Action</option>
+                           <option value="Sci-Fi">Sci-Fi</option>
+                           <option value="Romance">Romance</option>
+                           <option value="Horror">Horror</option>
+                           <option value="Thriller">Thriller</option>
+            </select>
+
+            <label for="duration">How much time do you have?</label>
+            <select id="duration">
+                           <option value="">-- Select --</option>
+                           <option value="short"> A little (under 100 min)</option>
+                           <option value="medium"> Some (100-140 min)</option>
+                           <option value="long"> A lot (over 140 min)</option>
+            </select>
+
+            <label for="era">From which era?</label>
+            <select id="era">
+                           <option value="">-- Select --</option>
+                           <option value="classic">Classic (before 1990)</option>
+                           <option value="modern">Modern (1990-2010)</option>
+                           <option value="new">New (after 2010)</option>
+            </select>
+
+            <div class="buttons">
+                <button type="submit" class="btn"> Find movies</button>
+               <button type="button" id="reset-btn" class="btn btn-secondary">Start over</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="results">
+        <h2>Results</h2>
+        <p id="message">Complete the quiz to see the results.</p>
+        <div id="movie-list"></div>
+    </section>
+    </main>
+
+           <footer>
+    <p>&copy; 2026 CineMatch. All rights reserved.</p>
+</footer>
+
+           <script src="match.js"></script>
+</body>
+</html>     
