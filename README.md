@@ -34,6 +34,7 @@ HTML, CSS, JavaScript, jQuery, React, React Bootstrap
 ## Si hapet React
 
 ```bash
+Duhet te jete i instaluar Node.js.
 cd cinematch-react
 npm install
 npm run dev
