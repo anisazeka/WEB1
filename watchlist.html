@@ -19,7 +19,7 @@
         </div>
 
         <div class="search-box">
-            <input type="search" placeholder="Search movies...">
+            <input type="search" aria-label="Search movies" placeholder="Search movies...">
         </div>
 
         <nav>
@@ -48,14 +48,14 @@
                     <button class="filter-btn">Watched</button>
                     <button class="filter-btn">To-Watch</button>
 
-                    <select name="sort" id="sort">
+                    <select name="sort" id="sort" aria-label="Sort by">
                         <option value="">Sort By</option>
                         <option value="title">Title</option>
                         <option value="year">Year</option>
                         <option value="rating">Rating</option>
                     </select>
 
-                    <select name="genre" id="genre">
+                    <select name="genre" id="genre" aria-label="Genre">
                         <option value="">All Genres</option>
                         <option value="comedy">Comedy</option>
                         <option value="drama">Drama</option>
@@ -275,7 +275,7 @@
 
                 <h3>Personal Notes</h3>
 
-                <textarea id="personal-notes" placeholder="Write your thoughts about this movie..." rows="4"></textarea>
+                <textarea id="personal-notes" aria-label="Personal notes" placeholder="Write your thoughts about this movie..." rows="4"></textarea>
 
             </div>
 
@@ -283,7 +283,7 @@
 
                 <h3>Watchlist Notes</h3>
 
-                <textarea id="watchlist-notes" placeholder="Write your general watchlist notes..." rows="4"></textarea>
+                <textarea id="watchlist-notes" aria-label="Watchlist notes" placeholder="Write your general watchlist notes..." rows="4"></textarea>
 
             </div>
 
