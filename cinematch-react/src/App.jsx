@@ -154,10 +154,11 @@ function App() {
       return
     }
 
-    setResults(watchedMovies.map(movie=>({
+    setResults(matchedMovies.map(movie=>({
       ...movie,
       percent: Math.round((movie.score / selectedCount) * 100)
     })))
+  }
 
   function handleReset() {
     setChoices({
@@ -312,6 +313,6 @@ function App() {
     </>
   )
 }
-}
+
 
 export default App
