@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your saved movies, notes and progress on CineMatch.">
+
+    <title>Watchlist - CineMatch</title>
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="watchlist.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="CineMatch logo" width="50">
+            <h1>CineMatch</h1>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="match.html">Quiz</a></li>
+                <li><a href="watchlist.html" class="active">Watchlist</a></li>
+                <li><a href="submit.html">Submit</a></li>
+            </ul>
+        </nav>
+
+        <div class="search-box">
+            <input type="search" placeholder="Search movies...">
+        </div>
+    </header>
+
+    <main>
+        <section class="watchlist-hero">
+            <div class="hero-content">
+                <h1>My Watchlist</h1>
+                <p>Movies you love, all in one place.</p>
+            </div>
+        </section>
+        <section class="watchlist-section">
+            <div class="watchlist-header">
+
+                <div class="watchlist-controls">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Watched</button>
+                    <button class="filter-btn">To-Watch</button>
+
+                    <select name="sort" id="sort">
+                        <option value="">Sort By</option>
+                        <option value="title">Title</option>
+                        <option value="year">Year</option>
+                        <option value="rating">Rating</option>
+                    </select>
+
+                    <select name="genre" id="genre">
+                        <option value="">All Genres</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="drama">Drama</option>
+                        <option value="animation">Animation</option>
+                        <option value="action">Action</option>
+                        <option value="sci-fi">Sci-Fi</option>
+                        <option value="romance">Romance</option>
+                        <option value="horror">Horror</option>
+                        <option value="thriller">Thriller</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="movie-grid">
+                <p class="no-results" style="display: none;">
+                    No movies found. Try changing your search or filters.
+                </p>
+                <article class="movie-card" data-status="watched" data-genre="comedy" data-year="2014" data-rating="5">
+
+                    <img src="https://m.media-amazon.com/images/M/MV5BMzM5NjUxOTEyMl5BMl5BanBnXkFtZTgwNjEyMDM0MDE@._V1_.jpg"
+                        alt="The Grand Budapest Hotel">
+
+                    <div class="movie-info">
+                        <h2>The Grand Budapest Hotel</h2>
+                        <p class="movie-year">2014 · Comedy</p>
+                        <p class="movie-description">
+                            A legendary hotel concierge and his young protégé
+                            become involved in an extraordinary adventure.
+                        </p>
+
+                        <div class="movie-footer">
+                            <span class="movie-status watched">Watched</span>
+                            <span class="movie-rating filled-stars">★★★★★</span>
+                        </div>
+
+                        <button class="details-btn" type="button">
+                            View Details
+                        </button>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-status="watched" data-genre="drama" data-year="2020" data-rating="5">
+
+                    <img src="https://m.media-amazon.com/images/M/MV5BYzUxMDAyMDAtNzIyZi00OGQ1LTllMjEtYzRjOThkZTUxNTliXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                        alt="The Father Poster">
+
+                    <div class="movie-info">
+                        <h2>The Father</h2>
+                        <p class="movie-year">2020 · Drama</p>
+
+                        <p class="movie-description">
+                            An elderly man struggles to understand his changing
+                            reality as his memory begins to fade.
+                        </p>
+
+                        <div class="movie-footer">
+                            <span class="movie-status watched">Watched</span>
+                            <span class="movie-rating filled-stars">★★★★★</span>
+                        </div>
+
+                        <button class="details-btn" type="button">
+                            View Details
+                        </button>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-status="to-watch" data-genre="animation" data-year="2024"
+                    data-rating="0">
+
+                    <img src="https://image.tmdb.org/t/p/original/jCs5jkhr69MCzTn9qO6cv1vjvO5.jpg"
+                        alt="Mufasa The Lion King Poster">
+
+                    <div class="movie-info">
+                        <h2>Mufasa: The Lion King</h2>
+                        <p class="movie-year">2024 · Animation</p>
+
+                        <p class="movie-description">
+                            Discover the story of Mufasa and the journey
+                            that shaped his destiny.
+                        </p>
+
+                        <div class="movie-footer">
+                            <span class="movie-status to-watch">To-Watch</span>
+                            <span class="movie-rating empty-stars">☆☆☆☆☆</span>
+                        </div>
+
+                        <button class="details-btn" type="button">
+                            View Details
+                        </button>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-status="to-watch" data-genre="action" data-year="2026" data-rating="0">
+
+                    <img src="https://m.media-amazon.com/images/M/MV5BNTcyNmJlZmQtNDUwYy00NDBjLTg1NGQtYTY2Y2UxMWM3NmI1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                        alt="The Odyssey Poster">
+
+                    <div class="movie-info">
+                        <h2>The Odyssey</h2>
+                        <p class="movie-year">2026 · Action</p>
+
+                        <p class="movie-description">
+                            An epic journey through mythical worlds,
+                            filled with challenges and extraordinary adventures.
+                        </p>
+
+                        <div class="movie-footer">
+                            <span class="movie-status to-watch">To-Watch</span>
+                            <span class="movie-rating empty-stars">☆☆☆☆☆</span>
+                        </div>
+
+                        <button class="details-btn" type="button">
+                            View Details
+                        </button>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-status="to-watch" data-genre="romance" data-year="2013"
+                    data-rating="0">
+
+                    <img src="https://m.media-amazon.com/images/M/MV5BMTA1ODUzMDA3NzFeQTJeQWpwZ15BbWU3MDgxMTYxNTk@._V1_.jpg"
+                        alt="About Time Poster">
+
+                    <div class="movie-info">
+                        <h2>About Time</h2>
+                        <p class="movie-year">2013 · Romance</p>
+
+                        <p class="movie-description">
+                            A young man discovers he can travel through time
+                            and tries to create a better life.
+                        </p>
+
+                        <div class="movie-footer">
+                            <span class="movie-status to-watch">To-Watch</span>
+                            <span class="movie-rating empty-stars">☆☆☆☆☆</span>
+                        </div>
+
+                        <button class="details-btn" type="button">
+                            View Details
+                        </button>
+                    </div>
+                </article>
+
+                <article class="movie-card" data-status="to-watch" data-genre="thriller" data-year="2010"
+                    data-rating="0">
+
+                    <img src="https://m.media-amazon.com/images/M/MV5BMjExMjkwNTQ0Nl5BMl5BanBnXkFtZTcwNTY0OTk1Mw@@._V1_.jpg"
+                        alt="Inception Poster">
+
+                    <div class="movie-info">
+                        <h2>Inception</h2>
+                        <p class="movie-year">2010 · Thriller</p>
+
+                        <p class="movie-description">
+                            A skilled thief enters people's dreams
+                            to steal secrets and perform an impossible mission.
+                        </p>
+
+                        <div class="movie-footer">
+                            <span class="movie-status to-watch">To-Watch</span>
+                            <span class="movie-rating empty-stars">☆☆☆☆☆</span>
+                        </div>
+
+                        <button class="details-btn" type="button">
+                            View Details
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="browse-catalog">
+                <p>Looking for more movies?</p>
+                <a href="catalog.html">Explore Catalog</a>
+            </div>
+        </section>
+
+        <aside class="selection-details">
+
+            <h2>Selection Details & Notes</h2>
+
+            <div class="selected-movie" id="selected-movie">
+
+                <h3>Selected Movie</h3>
+
+                <div class="selected-movie-info">
+
+                    <h4 id="selected-title">
+                        The Grand Budapest Hotel
+                    </h4>
+
+                    <p>
+                        <strong>Year:</strong>
+                        <span id="selected-year">2014</span>
+                    </p>
+
+                    <p>
+                        <strong>Genre:</strong>
+                        <span id="selected-genre">Comedy</span>
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span id="selected-status">Watched</span>
+                    </p>
+
+                    <p>
+                        <strong>Rating:</strong>
+                        <span id="selected-rating">★★★★★</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="movie-notes">
+
+                <h3>Personal Notes</h3>
+
+                <textarea id="personal-notes" placeholder="Write your thoughts about this movie..." rows="4"></textarea>
+
+            </div>
+
+            <div class="watchlist-notes">
+
+                <h3>Watchlist Notes</h3>
+
+                <textarea id="watchlist-notes" placeholder="Write your general watchlist notes..." rows="4"></textarea>
+
+            </div>
+
+            <div class="watchlist-progress">
+
+                <h3>Watchlist Progress</h3>
+
+                <div class="progress-info">
+                    <span>Movies Watched</span>
+                    <span>2 / 6</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <p>33% completed</p>
+
+            </div>
+
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CineMatch. All rights reserved.</p>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="movies.js"></script>
+    <script src="watchlist.js"></script>
+</body>
+
+</html>

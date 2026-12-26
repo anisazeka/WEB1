@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find the perfect movie for your mood on CineMatch.">
+    <title>Home - CineMatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles/index.css">
+    <link rel="icon" href="images/logo.png">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="CineMatch logo" width="70">
+            <h1>CineMatch</h1>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="match.html">Quiz</a></li>
+                <li><a href="watchlist.html">Watchlist</a></li>
+                <li><a href="submit.html">Submit</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main>
+        <section class="hero">
+            <div class="film-strip left" aria-hidden="true"></div>
+            <div class="film-strip right" aria-hidden="true"></div>
+            <div class="hero-content">
+                <p class="hero-small">Your personal cinema</p>
+                <h1>Find Your <span>Perfect Movie</span></h1>
+                <p>
+                    Answer a few simple questions about your mood
+                    and let us choose a movie made just for tonight.
+                </p>
+                <div class="hero-buttons">
+                    <a class="button-link" href="match.html">▶ Start the quiz</a>
+                    <a class="button-outline" href="catalog.html">Browse movies</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat">
+                <h3>40</h3>
+                <p>Movies</p>
+            </div>
+            <div class="stat">
+                <h3>8</h3>
+                <p>Genres</p>
+            </div>
+            <div class="stat">
+                <h3>4</h3>
+                <p>Quick questions</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">How It Works</h2>
+
+            <div class="steps-list">
+                <article class="step-card">
+                    <span class="step-number">1</span>
+                    <h3>Answer</h3>
+                    <p>Choose your mood, genre, movie length and era.</p>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">2</span>
+                    <h3>Match</h3>
+                    <p>We compare your answers with our movies.</p>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">3</span>
+                    <h3>Watch</h3>
+                    <p>Save the movies you like to your watchlist.</p>
+                </article>
+
+
+            </div>
+        </section>
+
+
+        <section class="container">
+            <h2 class="section-title">Movie of the Day</h2>
+            <p class="today" id="today-date"></p>
+
+            <article class="movie-card" id="movie-of-day">
+                <p class="loading">Loading movie...</p>
+            </article>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">Explore CineMatch</h2>
+            <div class="explore-list">
+                <a class="explore-card" href="catalog.html">
+                    <h3>Catalog</h3>
+                    <p>Browse and compare all movies.</p>
+                </a>
+                <a class="explore-card" href="watchlist.html">
+                    <h3>Watchlist</h3>
+                    <p>Your saved movies and notes.</p>
+                </a>
+                <a class="explore-card" href="submit.html">
+                    <h3>Submit</h3>
+                    <p>Share a movie you love.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year"></span> CineMatch. All rights reserved.</p>
+    </footer>
+
+
+    <script src="javascript/index.js"></script>
+</body>
+
+</html>
