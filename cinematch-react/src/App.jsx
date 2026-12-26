@@ -154,9 +154,10 @@ function App() {
       return
     }
 
-    setResults(matchedMovies)
-    setMessage(`We found ${matchedMovies.length} movies for you:`)
-  }
+    setResults(watchedMovies.map(movie=>({
+      ...movie,
+      percent: Math.round((movie.score / selectedCount) * 100)
+    })))
 
   function handleReset() {
     setChoices({
@@ -296,7 +297,7 @@ function App() {
               <MovieCard
                key={movie.title}
                movie={movie}
-               percent={Math.round((movie.score / selectedCount) * 100)}
+               percent={movie.percent}
                isAdded={addedMovies.includes(movie.title)}
                onAdd={addToWatchlist}
               />
