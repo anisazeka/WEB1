@@ -158,6 +158,7 @@ function App() {
       ...movie,
       percent: Math.round((movie.score / selectedCount) * 100)
     })))
+    setMessage(`We found ${matchedMovies.length} movies for you:`)
   }
 
   function handleReset() {
